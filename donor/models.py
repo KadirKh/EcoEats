@@ -3,6 +3,10 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 from datetime import timedelta
 
+
+def default_expiry_time():
+    return timezone.now() + timedelta(hours=24)
+
 class FoodListing(models.Model):
     donor = models.ForeignKey(User, on_delete=models.CASCADE)
     food_name = models.CharField(max_length=200)
@@ -13,7 +17,7 @@ class FoodListing(models.Model):
     food_type = models.CharField(max_length=10, choices=FOOD_TYPE_CHOICES)
     quantity = models.PositiveIntegerField()
     prepared_time = models.DateTimeField(default=timezone.now)
-    expiry_time = models.DateTimeField(default=timezone.now() + timedelta(hours=24))
+    expiry_time = models.DateTimeField(default=default_expiry_time)
     pickup_location = models.CharField(max_length=300)
     latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
