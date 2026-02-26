@@ -1,0 +1,226 @@
+/* Theme overrides (dark mode) for EcoEats.
+   Activated via: <html data-theme="dark"> and Bootstrap 5.3 <html data-bs-theme="dark"> */
+
+html[data-theme="dark"] {
+    /* Invert the existing slate scale so current templates keep working */
+    --slate-50: #0b1220;
+    --slate-100: #0f172a;
+    --slate-200: #1e293b;
+    --slate-300: #334155;
+    --slate-400: #475569;
+    --slate-500: #94a3b8;
+    --slate-600: #cbd5e1;
+    --slate-700: #e2e8f0;
+    --slate-800: #f1f5f9;
+    --slate-900: #f8fafc;
+
+    --border-color: rgba(226, 232, 240, 0.12);
+    --brand-emerald-light: rgba(16, 185, 129, 0.12);
+
+    /* Variables used in page-specific template styles (login/register/dashboard) */
+    --text-slate: var(--slate-900) !important;
+    --text-main: var(--slate-900) !important;
+    --text-muted: var(--slate-500) !important;
+    --slate-bg: var(--slate-50) !important;
+    --warning-soft: rgba(245, 158, 11, 0.14) !important;
+    --warning-dark: #fbbf24 !important;
+    --bg-gradient: radial-gradient(circle at top right, rgba(6, 95, 70, 0.18) 0%, rgba(11, 18, 32, 1) 65%, rgba(11, 18, 32, 1) 100%) !important;
+}
+
+html[data-theme="dark"] body {
+    background-color: var(--slate-50);
+    color: var(--slate-800);
+}
+
+/* Bootstrap utility classes are used heavily across templates (text-dark/bg-white/etc).
+   Override them in dark mode so they remain readable even when templates hard-code them. */
+html[data-theme="dark"] .text-dark {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .text-muted,
+html[data-theme="dark"] .text-secondary {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-light {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+}
+
+html[data-theme="dark"] .border,
+html[data-theme="dark"] .border-top,
+html[data-theme="dark"] .border-bottom,
+html[data-theme="dark"] .border-start,
+html[data-theme="dark"] .border-end {
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .navbar {
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border-bottom-color: var(--border-color);
+}
+
+html[data-theme="dark"] .navbar .navbar-brand,
+html[data-theme="dark"] .navbar .nav-link {
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .navbar .nav-link:hover {
+    color: var(--brand-emerald) !important;
+}
+
+html[data-theme="dark"] .user-profile-pill {
+    background: rgba(15, 23, 42, 0.6);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .dropdown-menu {
+    background-color: rgba(15, 23, 42, 0.98);
+    border: 1px solid var(--border-color);
+}
+
+html[data-theme="dark"] .dropdown-item {
+    color: var(--slate-700);
+}
+
+html[data-theme="dark"] .dropdown-item:hover,
+html[data-theme="dark"] .dropdown-item:focus {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: var(--slate-900);
+}
+
+html[data-theme="dark"] .card {
+    background-color: rgba(15, 23, 42, 0.6);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .card-header {
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .form-control,
+html[data-theme="dark"] .form-select {
+    background-color: rgba(15, 23, 42, 0.35);
+    border-color: var(--border-color);
+    color: var(--slate-700);
+}
+
+html[data-theme="dark"] .form-control::placeholder {
+    color: rgba(148, 163, 184, 0.85);
+}
+
+html[data-theme="dark"] .form-control:focus,
+html[data-theme="dark"] .form-select:focus {
+    background-color: rgba(15, 23, 42, 0.55);
+}
+
+html[data-theme="dark"] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--slate-700);
+    --bs-table-border-color: var(--border-color);
+}
+
+/* Home page (templates/home.html) has its own light-only styles */
+html[data-theme="dark"] .hero-bg {
+    background: radial-gradient(circle at 100% 0%, rgba(6, 95, 70, 0.18) 0%, rgba(11, 18, 32, 1) 70%, rgba(11, 18, 32, 1) 100%) !important;
+}
+
+html[data-theme="dark"] .marketplace-mockup,
+html[data-theme="dark"] .stat-pill,
+html[data-theme="dark"] .step-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .step-card:hover {
+    background: rgba(15, 23, 42, 0.75) !important;
+}
+
+html[data-theme="dark"] .step-number {
+    background: rgba(16, 185, 129, 0.14) !important;
+    color: var(--brand-emerald) !important;
+}
+
+html[data-theme="dark"] .btn-white {
+    background-color: rgba(15, 23, 42, 0.35) !important;
+    color: var(--slate-700) !important;
+}
+
+/* Auth pages (templates/accounts/login.html + register.html) */
+html[data-theme="dark"] .auth-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .login-card,
+html[data-theme="dark"] .register-card {
+    background: rgba(15, 23, 42, 0.65) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .icon-circle {
+    background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html[data-theme="dark"] .form-label {
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="email"],
+html[data-theme="dark"] select {
+    background-color: rgba(15, 23, 42, 0.35) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .input-group-text {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+    border-color: var(--border-color) !important;
+    color: var(--brand-emerald) !important;
+}
+
+/* Donor dashboard (templates/donor/dashboard.html) */
+html[data-theme="dark"] .dashboard-wrapper {
+    background-color: var(--slate-50) !important;
+}
+
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .action-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .progress-custom {
+    background-color: rgba(226, 232, 240, 0.14) !important;
+}
+
+html[data-theme="dark"] .action-icon-circle {
+    background-color: rgba(15, 23, 42, 0.35) !important;
+}
+
+html[data-theme="dark"] .alert {
+    border-color: var(--border-color);
+}
+
+/* Fix template inline footer styles by overriding them in dark mode */
+html[data-theme="dark"] footer {
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    color: var(--slate-700) !important;
+    border-top-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] footer span,
+html[data-theme="dark"] footer a {
+    color: var(--slate-600) !important;
+}
+
+html[data-theme="dark"] footer .footer-heading {
+    color: var(--slate-900) !important;
+}
+
+/* Hero section uses a light gradient; swap to a darker one */
+html[data-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, rgba(6, 95, 70, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
