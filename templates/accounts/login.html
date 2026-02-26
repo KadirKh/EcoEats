@@ -63,6 +63,26 @@
         pointer-events: none;
     }
 
+    .password-toggle-btn {
+        border-left: none;
+        border-color: #e5e7eb;
+        color: var(--text-muted);
+        background-color: #f9fafb;
+    }
+
+    .password-toggle-btn:hover {
+        color: var(--text-slate);
+    }
+
+    @keyframes eye-blink {
+        0%, 85%, 100% { opacity: 1; }
+        90%, 95% { opacity: 0.2; }
+    }
+
+    .blink-eye {
+        animation: eye-blink 2.2s infinite;
+    }
+
     input[type="text"]:focus, input[type="password"]:focus {
         border-color: var(--brand-emerald);
         box-shadow: 4px 0 0 0 var(--brand-emerald) inset, 0 0 0 4px rgba(16, 185, 129, 0.1);
@@ -154,6 +174,15 @@
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-lock fa-sm"></i></span>
                                     {{ form.password }}
+                                    <button
+                                        type="button"
+                                        class="btn password-toggle-btn"
+                                        data-password-toggle
+                                        data-password-target="{{ form.password.id_for_label }}"
+                                        aria-label="Toggle password visibility"
+                                    >
+                                        <i class="fa-solid fa-eye blink-eye" aria-hidden="true"></i>
+                                    </button>
                                 </div>
                                 {% if form.password.errors %}
                                     <div class="text-danger small mt-1">{% for error in form.password.errors %}{{ error }}{% endfor %}</div>

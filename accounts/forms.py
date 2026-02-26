@@ -20,6 +20,18 @@ class CustomUserCreationForm(UserCreationForm):
         model = User
         fields = ('username', 'first_name', 'last_name', 'email', 'password1', 'password2', 'phone', 'role', 'location', 'license_document')
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for name, field in self.fields.items():
+            widget = field.widget
+            existing = widget.attrs.get('class', '')
+
+            if isinstance(widget, forms.Select):
+                widget.attrs['class'] = (existing + ' form-select').strip()
+            else:
+                widget.attrs['class'] = (existing + ' form-control').strip()
+
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data['email']
@@ -35,4 +47,10 @@ class CustomUserCreationForm(UserCreationForm):
         return user
 
 class CustomAuthenticationForm(AuthenticationForm):
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for name, field in self.fields.items():
+            widget = field.widget
+            existing = widget.attrs.get('class', '')
+            widget.attrs['class'] = (existing + ' form-control').strip()

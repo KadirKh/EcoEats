@@ -181,6 +181,22 @@ html[data-theme="dark"] .input-group-text {
     color: var(--brand-emerald) !important;
 }
 
+html[data-theme="dark"] .password-toggle-btn {
+    background-color: rgba(15, 23, 42, 0.55) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .password-toggle-btn:hover,
+html[data-theme="dark"] .password-toggle-btn:focus {
+    background-color: rgba(15, 23, 42, 0.75) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .password-toggle-btn:focus {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12) !important;
+}
+
 /* Donor dashboard (templates/donor/dashboard.html) */
 html[data-theme="dark"] .dashboard-wrapper {
     background-color: var(--slate-50) !important;
