@@ -1,6 +1,30 @@
+# Database
 db.sqlite3
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Dependencies list (regenerate with pip freeze > requirements.txt)
 requirements.txt
+
+# Python bytecode
 *.pyc
+*.pyo
 __pycache__/
+
+# Logs
 *.log
-*.venv
+
+# Django collected static (can be regenerated with collectstatic)
+staticfiles/
+
+# Media uploads (runtime data, not source)
+media/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
