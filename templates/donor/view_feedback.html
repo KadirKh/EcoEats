@@ -1,0 +1,60 @@
+{% extends 'donor/base.html' %}
+
+{% block title %}View Feedback{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Feedback Received</h3>
+                </div>
+                <div class="card-body">
+                    {% if feedback_list %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Food Item</th>
+                                        <th>Receiver</th>
+                                        <th>Rating</th>
+                                        <th>Feedback</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for feedback in feedback_list %}
+                                        <tr>
+                                            <td>{{ feedback.food_request.food_listing.food_name }}</td>
+                                            <td>{{ feedback.receiver.username }}</td>
+                                            <td>
+                                                {% for i in "12345"|make_list %}
+                                                    {% if i <= feedback.rating %}
+                                                        <i class="fas fa-star text-warning"></i>
+                                                    {% else %}
+                                                        <i class="far fa-star text-muted"></i>
+                                                    {% endif %}
+                                                {% endfor %}
+                                                ({{ feedback.rating }}/5)
+                                            </td>
+                                            <td>{{ feedback.feedback_text|default:"No feedback provided" }}</td>
+                                            <td>{{ feedback.created_at|date:"M d, Y H:i" }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+                            <h4>No Feedback Yet</h4>
+                            <p>You haven't received any feedback from receivers yet.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

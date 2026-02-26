@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Listings | Food Waste Redistribution{% endblock %}
+
+{% block content %}
+<style>
+    /* Professional Admin Table Variables */
+    :root {
+        --emerald-primary: #10b981;
+        --emerald-dark: #065f46;
+        --emerald-soft: #ecfdf5;
+        --slate-bg: #f8fafc;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+    }
+
+    .dashboard-wrapper {
+        background-color: var(--slate-bg);
+        min-height: 100vh;
+    }
+
+    /* Search & Filter Bar Refinement */
+    .search-container {
+        border-radius: 0.75rem;
+        background: white;
+        border: 1px solid var(--border-color);
+        padding: 1rem 1.5rem;
+    }
+
+    .form-control-search {
+        border: 1px solid var(--border-color);
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+    .form-control-search:focus {
+        border-color: var(--emerald-primary);
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        outline: none;
+    }
+
+    /* Table Styling */
+    .custom-table-card {
+        border-radius: 1rem;
+        border: 1px solid var(--border-color);
+        background: white;
+        overflow: hidden;
+    }
+
+    .table thead th {
+        background-color: #f1f5f9;
+        color: var(--text-muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+        padding: 1rem 1.5rem;
+        border: none;
+    }
+
+    .table tbody td {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background-color: #fcfdfe;
+    }
+
+    /* Status & Dietary Badges */
+    .badge-pill-custom {
+        padding: 0.4rem 0.8rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .status-available { background-color: #dcfce7; color: #15803d; }
+    .status-pending { background-color: #fef3c7; color: #92400e; }
+    .status-distributed { background-color: #e0f2fe; color: #0369a1; }
+    .status-inactive { background-color: #f1f5f9; color: #475569; }
+
+    /* Expiry Indicator */
+    .expiry-box {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        background: #fff1f2;
+        color: #e11d48;
+        font-weight: 700;
+        font-size: 0.7rem;
+        display: inline-block;
+    }
+
+    /* Avatar Styling */
+    .donor-avatar {
+        width: 32px;
+        height: 32px;
+        background-color: var(--emerald-soft);
+        color: var(--emerald-primary);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.8rem;
+    }
+
+    .extra-small { font-size: 0.75rem; }
+</style>
+
+<div class="dashboard-wrapper py-5">
+    <div class="container-fluid px-md-5">
+        
+        <div class="row align-items-center mb-5">
+            <div class="col-md-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb extra-small text-uppercase fw-bold mb-2">
+                        <li class="breadcrumb-item"><a href="{% url 'adminpanel:dashboard' %}" class="text-muted text-decoration-none">Console</a></li>
+                        <li class="breadcrumb-item active text-emerald" aria-current="page">Global Listings</li>
+                    </ol>
+                </nav>
+                <h1 class="h3 fw-bold text-dark mb-0">Global Food Listings</h1>
+                <p class="text-muted small">Real-time audit of surplus inventory across the redistribution network.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a href="{% url 'adminpanel:dashboard' %}" class="btn btn-white btn-sm border px-3 shadow-sm fw-bold">
+                    <i class="fas fa-arrow-left me-2 text-emerald"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="search-container shadow-sm mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 text-muted">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control form-control-search border-start-0 ps-0" placeholder="Search food items, donor names, or IDs...">
+                    </div>
+                </div>
+                <div class="col-md-8 text-md-end">
+                    <button class="btn btn-outline-secondary btn-sm fw-bold px-3 me-2" data-bs-toggle="modal" data-bs-target="#filterModal">
+                        <i class="fas fa-sliders-h me-2"></i>Advanced Filters
+                    </button>
+                    <button class="btn btn-emerald btn-sm text-white fw-bold px-3">
+                        <i class="fas fa-file-csv me-2"></i>Export Dataset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="custom-table-card shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Food Item & ID</th>
+                            <th>Donor Details</th>
+                            <th>Dietary Type</th>
+                            <th>Quantity</th>
+                            <th>Current Status</th>
+                            <th>Expiry Window</th>
+                            <th class="text-end">Primary Location</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for listing in food_listings %}
+                        <tr>
+                            <td>
+                                <div class="fw-bold text-dark">{{ listing.food_name }}</div>
+                                <div class="extra-small text-muted text-uppercase">Listing ID: #FL-{{ listing.id|add:"1000" }}</div>
+                            </td>
+
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="donor-avatar me-2">
+                                        {{ listing.donor.username|slice:":1"|upper }}
+                                    </div>
+                                    <div class="fw-semibold text-secondary small">{{ listing.donor.username }}</div>
+                                </div>
+                            </td>
+
+                            <td>
+                                {% if listing.food_type == 'veg' %}
+                                    <span class="badge rounded-pill bg-soft-success text-success fw-bold px-3 py-2" style="background: #f0fdf4; border: 1px solid #bbf7d0; font-size: 0.7rem;">
+                                        <i class="fas fa-seedling me-1"></i> VEGETARIAN
+                                    </span>
+                                {% else %}
+                                    <span class="badge rounded-pill bg-soft-danger text-danger fw-bold px-3 py-2" style="background: #fef2f2; border: 1px solid #fecaca; font-size: 0.7rem;">
+                                        <i class="fas fa-drumstick-bite me-1"></i> NON-VEGETARIAN
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <span class="fw-bold h6 mb-0">{{ listing.quantity }}</span>
+                                <span class="text-muted small">kg</span>
+                            </td>
+
+                            <td>
+                                {% if listing.status == 'available' %}
+                                    <span class="badge-pill-custom status-available">Available</span>
+                                {% elif listing.status == 'requested' %}
+                                    <span class="badge-pill-custom status-pending">Pending Request</span>
+                                {% elif listing.status == 'donated' %}
+                                    <span class="badge-pill-custom status-distributed">Distributed</span>
+                                {% else %}
+                                    <span class="badge-pill-custom status-inactive">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="small fw-bold text-dark mb-1">
+                                    {{ listing.expiry_time|date:"M d, Y" }}
+                                </div>
+                                <div class="expiry-box">
+                                    <i class="far fa-clock me-1"></i>Expires {{ listing.expiry_time|date:"H:i" }}
+                                </div>
+                            </td>
+
+                            <td class="text-end">
+                                <span class="text-muted small" title="{{ listing.pickup_location }}">
+                                    <i class="fas fa-map-marker-alt text-emerald me-1"></i> 
+                                    {{ listing.pickup_location|truncatechars:25 }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center py-5 bg-white">
+                                <div class="mb-3"><i class="fas fa-clipboard-list fa-3x text-light"></i></div>
+                                <h5 class="text-muted fw-bold">No Records Found</h5>
+                                <p class="text-secondary small">Your redistribution network is currently empty.</p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center mt-4 px-2">
+            <p class="text-muted small mb-0">Showing {{ food_listings|length }} active listings</p>
+            <nav aria-label="Page navigation">
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item disabled"><a class="page-link shadow-none" href="#">Previous</a></li>
+                    <li class="page-item active"><a class="page-link shadow-none bg-emerald border-emerald" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link shadow-none text-emerald" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Advanced Filters Modal -->
+<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold" id="filterModalLabel">Advanced Filters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="get" action="{% url 'adminpanel:view_food_listings' %}">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.food_name.id_for_label }}" class="form-label fw-semibold">Food Name</label>
+                            {{ filter_form.food_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.food_type.id_for_label }}" class="form-label fw-semibold">Food Type</label>
+                            {{ filter_form.food_type }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.status.id_for_label }}" class="form-label fw-semibold">Status</label>
+                            {{ filter_form.status }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.donor.id_for_label }}" class="form-label fw-semibold">Donor</label>
+                            {{ filter_form.donor }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.min_quantity.id_for_label }}" class="form-label fw-semibold">Min Quantity (kg)</label>
+                            {{ filter_form.min_quantity }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.max_quantity.id_for_label }}" class="form-label fw-semibold">Max Quantity (kg)</label>
+                            {{ filter_form.max_quantity }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.expiry_from.id_for_label }}" class="form-label fw-semibold">Expiry From</label>
+                            {{ filter_form.expiry_from }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="{{ filter_form.expiry_to.id_for_label }}" class="form-label fw-semibold">Expiry To</label>
+                            {{ filter_form.expiry_to }}
+                        </div>
+                        <div class="col-md-12">
+                            <label for="{{ filter_form.pickup_location.id_for_label }}" class="form-label fw-semibold">Pickup Location</label>
+                            {{ filter_form.pickup_location }}
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-emerald text-white">Apply Filters</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

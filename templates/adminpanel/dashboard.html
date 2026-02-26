@@ -1,0 +1,557 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | EcoDistribute{% endblock %}
+
+{% block content %}
+<style>
+    /* Professional Sustainability Palette */
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --text-slate: #1f2937;
+        --text-muted: #6b7280;
+        --bg-gradient: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .admin-dashboard-section {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .dashboard-card {
+        border-radius: 1.5rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
+        overflow: hidden;
+    }
+
+    .dashboard-card:hover {
+        box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .welcome-header {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .welcome-header h1 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .welcome-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    /* Statistics Cards */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        padding: 2rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--brand-emerald), var(--brand-emerald-dark));
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(16, 185, 129, 0.15);
+    }
+
+    .stat-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .stat-users .stat-icon {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+    }
+
+    .stat-food .stat-icon {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+    }
+
+    .stat-donations .stat-icon {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: white;
+    }
+
+    .stat-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--text-slate);
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-description {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+    }
+
+    /* Charts Section */
+    .charts-section {
+        margin-bottom: 2rem;
+    }
+
+    .chart-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+        overflow: hidden;
+    }
+
+    .chart-header {
+        background: linear-gradient(135deg, var(--brand-emerald-light), #ffffff);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .chart-header h5 {
+        color: var(--text-slate);
+        font-weight: 600;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .chart-body {
+        padding: 2rem;
+    }
+
+    /* Action Cards */
+    .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .action-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(16, 185, 129, 0.15);
+    }
+
+    .action-header {
+        background: linear-gradient(135deg, var(--brand-emerald-light), #ffffff);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .action-header h5 {
+        color: var(--text-slate);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .action-header p {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-bottom: 0;
+    }
+
+    .action-body {
+        padding: 2rem;
+    }
+
+    .btn-admin {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        border: none;
+        padding: 0.875rem 1.5rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-admin:hover {
+        background: linear-gradient(135deg, var(--brand-emerald-dark), #047857);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .actions-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .welcome-header {
+            padding: 1.5rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+        }
+
+        .chart-body {
+            padding: 1.5rem;
+        }
+
+        .action-body {
+            padding: 1.5rem;
+        }
+    }
+
+
+</style>
+
+<section class="admin-dashboard-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12" style="max-width: 1400px;">
+
+                <!-- Welcome Header -->
+                <div class="welcome-header">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <span style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-crown fa-lg"></i>
+                        </span>
+                        <div>
+                            <h1 class="h3 mb-0">Admin Dashboard</h1>
+                            <p class="mb-0">Hello {{ user.username }}, you are logged in as an admin.</p>
+                        </div>
+                    </div>
+                    <p class="small opacity-75 mb-0">Monitor system performance, manage users, and oversee food redistribution activities.</p>
+                </div>
+
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card stat-users">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-title">Total Users</div>
+                        <div class="stat-value">{{ total_users }}</div>
+                        <div class="stat-description">Registered users in the system</div>
+                    </div>
+
+                    <div class="stat-card stat-food">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-title">Total Food Saved</div>
+                        <div class="stat-value">{{ total_food_saved }}</div>
+                        <div class="stat-description">Meals rescued from waste</div>
+                    </div>
+
+                    <div class="stat-card stat-donations">
+                        <div class="stat-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="stat-title">Active Donations</div>
+                        <div class="stat-value">{{ active_donations }}</div>
+                        <div class="stat-description">Currently available listings</div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="row g-4">
+                        <div class="col-lg-6">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h5>
+                                        <i class="fas fa-chart-line" style="color: var(--brand-emerald);"></i>
+                                        Food Saved Per Day (Last 30 Days)
+                                    </h5>
+                                    <p class="text-muted small mb-0">Hover over the line to see date and value</p>
+                                </div>
+                                <div class="chart-body">
+                                    <canvas id="foodSavedChart" style="max-height: 300px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="chart-card">
+                                <div class="chart-header">
+                                    <h5>
+                                        <i class="fas fa-chart-line" style="color: var(--brand-emerald);"></i>
+                                        Donation Trends (Last 30 Days)
+                                    </h5>
+                                    <p class="text-muted small mb-0">Hover over the line to see date and value</p>
+                                </div>
+                                <div class="chart-body">
+                                    <canvas id="donationTrendsChart" style="max-height: 300px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="actions-grid">
+                    <div class="action-card">
+                        <div class="action-header">
+                            <h5>
+                                <i class="fas fa-user-cog" style="color: var(--brand-emerald);"></i>
+                                User Management
+                            </h5>
+                            <p>View and manage all users in the system</p>
+                        </div>
+                        <div class="action-body">
+                            <p class="text-muted mb-3">Monitor user accounts, roles, and activity across the platform.</p>
+                            <a href="{% url 'adminpanel:view_users' %}" class="btn-admin">
+                                <i class="fas fa-users me-2"></i>View Users
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-header">
+                            <h5>
+                                <i class="fas fa-utensils" style="color: var(--brand-emerald);"></i>
+                                Food Listings
+                            </h5>
+                            <p>View all food listings in the system</p>
+                        </div>
+                        <div class="action-body">
+                            <p class="text-muted mb-3">Oversee all food donations, track status, and manage listings.</p>
+                            <a href="{% url 'adminpanel:view_food_listings' %}" class="btn-admin">
+                                <i class="fas fa-list me-2"></i>View Food Listings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Button -->
+                {% if user.is_authenticated %}
+                <div class="text-center mt-4">
+                    <a href="{% url 'chat:chat_list' %}" class="btn btn-emerald shadow-sm">
+                        <i class="fas fa-comments me-2"></i>Start Chat
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- Footer Message -->
+                <div class="text-center mt-5">
+                    <p class="text-muted small">
+                        <i class="fas fa-shield-alt me-1" style="color: var(--brand-emerald);"></i>
+                        Admin Panel - EcoDistribute Food Waste Management System
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        // Food Saved Per Day Chart
+        const foodSavedCtx = document.getElementById('foodSavedChart');
+        if (foodSavedCtx) {
+            const foodSavedLabels = {{ food_saved_labels|safe }};
+            const foodSavedValues = {{ food_saved_values|safe }};
+
+            new Chart(foodSavedCtx, {
+                type: 'line',
+                data: {
+                    labels: foodSavedLabels,
+                    datasets: [{
+                        label: 'Food Saved',
+                        data: foodSavedValues,
+                        borderColor: 'var(--brand-emerald)',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: 'var(--brand-emerald)',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                title: function(context) {
+                                    return 'Date: ' + context[0].label;
+                                },
+                                label: function(context) {
+                                    return 'Food Saved: ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(16, 185, 129, 0.1)'
+                            },
+                            ticks: {
+                                color: 'var(--text-muted)'
+                            }
+                        },
+                        x: {
+                            display: false, // Hide x-axis labels
+                            grid: {
+                                color: 'rgba(16, 185, 129, 0.1)'
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+        }
+
+        // Donation Trends Chart
+        const donationTrendsCtx = document.getElementById('donationTrendsChart');
+        if (donationTrendsCtx) {
+            const donationTrendsLabels = {{ donation_trends_labels|safe }};
+            const donationTrendsValues = {{ donation_trends_values|safe }};
+
+            new Chart(donationTrendsCtx, {
+                type: 'line',
+                data: {
+                    labels: donationTrendsLabels,
+                    datasets: [{
+                        label: 'Donations',
+                        data: donationTrendsValues,
+                        borderColor: 'var(--brand-emerald)',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: 'var(--brand-emerald)',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            mode: 'index',
+                            intersect: false,
+                            callbacks: {
+                                title: function(context) {
+                                    return 'Date: ' + context[0].label;
+                                },
+                                label: function(context) {
+                                    return 'Donations: ' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(16, 185, 129, 0.1)'
+                            },
+                            ticks: {
+                                color: 'var(--text-muted)'
+                            }
+                        },
+                        x: {
+                            display: false, // Hide x-axis labels
+                            grid: {
+                                color: 'rgba(16, 185, 129, 0.1)'
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    }
+                }
+            });
+        }
+    } catch (e) {
+        console.warn('Failed to initialize charts:', e);
+    }
+});
+</script>
+
+{% endblock %}

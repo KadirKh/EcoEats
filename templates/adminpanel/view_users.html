@@ -1,0 +1,388 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}All Users | EcoEats{% endblock %}
+
+{% block content %}
+<style>
+    /* Professional Sustainability Palette */
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --text-slate: #1f2937;
+        --text-muted: #6b7280;
+        --bg-gradient: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .users-section {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .page-header h1 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        border: none;
+        color: white;
+        padding: 0.875rem 1.75rem;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        background: linear-gradient(135deg, var(--brand-emerald-dark), #047857);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .btn-back i {
+        font-size: 0.875rem;
+    }
+
+    .users-table-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+        overflow: hidden;
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, var(--brand-emerald-light), #ffffff);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .table-header h5 {
+        color: var(--text-slate);
+        font-weight: 600;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .users-table {
+        margin-bottom: 0;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .table-responsive {
+        display: flex;
+        justify-content: center;
+    }
+
+    .users-table thead th {
+        background: #f8fafc;
+        border-bottom: 2px solid rgba(16, 185, 129, 0.1);
+        color: var(--text-slate);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.875rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .users-table tbody td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.05);
+        vertical-align: middle;
+    }
+
+    .users-table tbody tr:hover {
+        background: rgba(16, 185, 129, 0.02);
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 1rem;
+        margin-right: 0.75rem;
+    }
+
+    .role-admin {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: white;
+    }
+
+    .role-donor {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+    }
+
+    .role-receiver {
+        background: linear-gradient(135deg, #0ea5e9, #0284c7);
+        color: white;
+    }
+
+    .status-verified {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--brand-emerald);
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .status-blocked {
+        background: rgba(239, 68, 68, 0.1);
+        color: #dc2626;
+        padding: 0.375rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .btn-action {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border-radius: 0.375rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .btn-block {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: white;
+        box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+    }
+
+    .btn-block:hover {
+        background: linear-gradient(135deg, #b91c1c, #991b1b);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+        color: white;
+    }
+
+    .btn-verify {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+        box-shadow: 0 2px 4px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-verify:hover {
+        background: linear-gradient(135deg, var(--brand-emerald-dark), #047857);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+        color: white;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-muted);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: rgba(16, 185, 129, 0.3);
+        margin-bottom: 1rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .users-section {
+            padding: 1rem 0;
+        }
+
+        .page-header {
+            padding: 1.5rem;
+        }
+
+        .table-header {
+            padding: 1rem 1.5rem;
+        }
+
+        .users-table thead th,
+        .users-table tbody td {
+            padding: 0.75rem 1rem;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .user-email {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+    }
+</style>
+
+<section class="users-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12" style="max-width: 1400px;">
+
+                <!-- Users Table -->
+                <div class="users-table-card">
+                    <div class="table-header">
+                        <h5>
+                            <i class="fas fa-users" style="color: var(--brand-emerald);"></i>
+                            User Management
+                        </h5>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>License</th>
+                                    <th>Joined</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for user in users %}
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="user-avatar
+                                                {% if user.profile.role == 'admin' %}role-admin
+                                                {% elif user.profile.role == 'donor' %}role-donor
+                                                {% elif user.profile.role == 'receiver' %}role-receiver{% endif %}">
+                                                {{ user.username|first|upper }}
+                                            </div>
+                                            <div>
+                                                <div class="fw-medium">{{ user.username }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-muted">{{ user.email }}</td>
+                                    <td>
+                                        <span class="badge
+                                            {% if user.profile.role == 'admin' %}bg-danger
+                                            {% elif user.profile.role == 'donor' %}bg-success
+                                            {% elif user.profile.role == 'receiver' %}bg-info{% endif %}">
+                                            {{ user.profile.get_role_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        {% if user.profile.is_verified %}
+                                            <span class="status-verified">
+                                                <i class="fas fa-check-circle me-1"></i>Verified
+                                            </span>
+                                        {% else %}
+                                            <span class="status-blocked">
+                                                <i class="fas fa-ban me-1"></i>Blocked
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if user.profile.license_document %}
+                                            <a href="{{ user.profile.license_document.url }}" target="_blank" class="text-decoration-none">
+                                                <i class="fas fa-file-pdf text-danger me-1"></i>View
+                                            </a>
+                                        {% else %}
+                                            <span class="text-muted">Not uploaded</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-muted">
+                                        {{ user.date_joined|date:"M d, Y" }}
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{% url 'adminpanel:user_detail' user.id %}" class="btn-action btn-verify me-2">
+                                            <i class="fas fa-eye me-1"></i>View Details
+                                        </a>
+                                        {% if user.profile.is_verified %}
+                                            <form method="post"
+                                                  action="{% url 'adminpanel:toggle_user_status' user.id %}"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to block this user?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-action btn-block">
+                                                    <i class="fas fa-ban me-1"></i>Block
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <form method="post"
+                                                  action="{% url 'adminpanel:toggle_user_status' user.id %}"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to verify this user?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-action btn-verify">
+                                                    <i class="fas fa-check me-1"></i>Verify
+                                                </button>
+                                            </form>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <i class="fas fa-users"></i>
+                                            <h6>No users found</h6>
+                                            <p class="mb-0">There are currently no registered users on the platform.</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Back Button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="{% url 'adminpanel:dashboard' %}" class="btn-back">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

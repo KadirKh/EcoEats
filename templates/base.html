@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EcoEats{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+
+    <style>
+        :root {
+            --brand-emerald: #10b981;
+            --brand-emerald-dark: #065f46;
+            --brand-emerald-light: #ecfdf5;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-500: #64748b;
+            --slate-50: #f8fafc;
+            --border-color: #e2e8f0;
+            --nav-height: 72px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- Professional Navbar --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            height: var(--nav-height);
+            transition: var(--transition-smooth);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--slate-900) !important;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box {
+            background: linear-gradient(135deg, var(--brand-emerald) 0%, var(--brand-emerald-dark) 100%);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--slate-500) !important;
+            font-size: 0.9rem;
+            padding: 0.5rem 1.25rem !important;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--brand-emerald) !important;
+        }
+
+        /* User Profile Pill */
+        .user-profile-pill {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            padding: 4px 12px 4px 4px !important;
+            transition: var(--transition-smooth);
+        }
+
+        .user-profile-pill:hover {
+            border-color: var(--brand-emerald);
+            background-color: var(--brand-emerald-light);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar-small {
+            width: 30px;
+            height: 30px;
+            background: var(--brand-emerald);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        /* --- Global Components --- */
+        .btn-brand {
+            background-color: var(--brand-emerald);
+            color: white;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            padding: 0.6rem 1.5rem;
+            border: none;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-brand:hover {
+            background-color: var(--brand-emerald-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+            color: white;
+        }
+
+        /* --- Enterprise Footer --- */
+        footer {
+            background-color: var(--slate-900);
+            color: #f1f5f9;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-heading {
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-link {
+            color: var(--slate-500);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-link:hover {
+            color: var(--brand-emerald);
+            padding-left: 4px;
+        }
+
+        .social-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition-smooth);
+        }
+
+        .social-btn:hover {
+            background: var(--brand-emerald);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .extra-small { font-size: 0.7rem; }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg sticky-top py-0">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'accounts:home' %}">
+                <div class="logo-box me-2">
+                    <i class="fas fa-leaf text-white small"></i>
+                </div>
+                <span>EcoEats</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <i class="fas fa-bars-staggered"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'accounts:home' %}">Home</a></li>
+
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown ms-lg-3">
+                            <a class="nav-link dropdown-toggle user-profile-pill d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                                <div class="avatar-small me-2 shadow-sm">
+                                    {{ user.username|slice:":1"|upper }}
+                                </div>
+                                <span class="text-dark fw-bold">{{ user.username }}</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-2">
+                                <li><a class="dropdown-item py-2" href="{% url 'accounts:profile' %}"><i class="far fa-user-circle me-2 text-emerald"></i>My Profile</a></li>
+                                <li><a class="dropdown-item py-2" href="{% url 'accounts:dashboard' %}"><i class="fas fa-columns me-2 text-emerald"></i>Dashboard</a></li>
+                                <li><hr class="dropdown-divider opacity-50"></li>
+                                <li><a class="dropdown-item py-2 text-danger fw-bold" href="{% url 'accounts:logout' %}"><i class="fas fa-power-off me-2"></i>Sign Out</a></li>
+                            </ul>
+                        </li>
+                    {% else %}
+                        <li class="nav-item ms-lg-3">
+                            <a class="nav-link px-3" href="{% url 'accounts:login' %}">Sign In</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-brand btn-sm shadow-sm" href="{% url 'accounts:register' %}">Get Started</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="py-3 mt-5" style="background-color: #ffffff; border-top: 1px solid var(--border-color); color: var(--slate-900);">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="logo-box" style="width:24px; height:24px;">
+                        <i class="fas fa-leaf text-white" style="font-size: 0.75rem;"></i>
+                    </div>
+                    <span class="fw-bold" style="font-size: 0.9rem; color: var(--slate-900);">EcoEats</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);">•</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);">Building zero-waste infrastructure</span>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i class="fas fa-shield-halved me-1 text-emerald"></i> ISO 27001 Secure</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i class="fas fa-server me-1 text-emerald"></i> System: Operational</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);">© 2025 EcoDistribute</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</body>
+</html>

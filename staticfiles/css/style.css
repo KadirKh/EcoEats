@@ -1,0 +1,227 @@
+/* EcoDistribute Professional Design System 
+    Theme: Enterprise Sustainability (Emerald & Slate)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ===== 1. ROOT VARIABLES ===== */
+:root {
+    /* Brand Colors */
+    --brand-emerald: #10b981;
+    --brand-emerald-dark: #059669;
+    --brand-emerald-light: #ecfdf5;
+    
+    /* Semantic Colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+    
+    /* Neutral Scale (Slate) */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-300: #cbd5e1;
+    --slate-400: #94a3b8;
+    --slate-500: #64748b;
+    --slate-600: #475569;
+    --slate-700: #334155;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Layout */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1.25rem;
+    --nav-height: 72px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== 2. GLOBAL RESET & BASE ===== */
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--slate-50);
+    color: var(--slate-800);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--slate-900);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+a {
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+/* ===== 3. UTILITY CLASSES (Used in Templates) ===== */
+.text-emerald { color: var(--brand-emerald) !important; }
+.text-emerald-dark { color: var(--brand-emerald-dark) !important; }
+.bg-primary-light { background-color: var(--brand-emerald-light) !important; }
+.bg-emerald { background-color: var(--brand-emerald) !important; }
+.border-emerald { border-color: var(--brand-emerald) !important; }
+
+.extra-small { font-size: 0.75rem; }
+.fw-800 { font-weight: 800; }
+
+/* ===== 4. COMPONENT STYLING ===== */
+
+/* Professional Cards */
+.card {
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    background-color: #ffffff;
+    transition: var(--transition);
+}
+
+.card.shadow-sm:hover {
+    box-shadow: var(--shadow-lg) !important;
+    transform: translateY(-4px);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-sm);
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--brand-emerald);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    outline: none;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--brand-emerald);
+    border-color: var(--brand-emerald);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-emerald-dark);
+    border-color: var(--brand-emerald-dark);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Badges & Status */
+.status-badge {
+    padding: 0.35rem 0.8rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Timeline Components */
+.modern-timeline {
+    position: relative;
+    padding: 1rem 0;
+}
+
+.timeline-block {
+    position: relative;
+    padding-left: 3rem;
+    padding-bottom: 2.5rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    background: white;
+    border: 2px solid var(--slate-200);
+}
+
+.timeline-block.completed .timeline-marker {
+    background: var(--brand-emerald);
+    border-color: var(--brand-emerald);
+    color: white;
+}
+
+/* ===== 5. LAYOUT & DASHBOARD ===== */
+.dashboard-wrapper {
+    background-color: var(--slate-50);
+}
+
+.breadcrumb-item {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Custom Progress Bars */
+.progress {
+    background-color: var(--slate-100);
+    border-radius: 10px;
+    height: 8px;
+}
+
+.progress-bar {
+    background-color: var(--brand-emerald);
+    border-radius: 10px;
+}
+
+/* Interactive Hover States */
+.hover-lift {
+    transition: var(--transition);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+}
+
+/* Animations */
+@keyframes pulse-emerald {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-marker {
+    animation: pulse-emerald 2s infinite;
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    :root {
+        --nav-height: 64px;
+    }
+    
+    .hero-h1 {
+        font-size: 2.5rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem !important;
+    }
+}

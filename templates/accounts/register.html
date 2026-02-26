@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register | Food Waste Redistribution{% endblock %}
+
+{% block content %}
+<style>
+    /* Professional Sustainability Palette */
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --text-slate: #1f2937;
+        --text-muted: #6b7280;
+        --bg-gradient: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .auth-section {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+    }
+
+    .register-card {
+        border-radius: 1.5rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .icon-circle {
+        width: 72px;
+        height: 72px;
+        background-color: var(--brand-emerald-light);
+        color: var(--brand-emerald);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    /* Form Overrides */
+    .form-label {
+        font-weight: 700;
+        color: var(--text-slate);
+        letter-spacing: 0.03em;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Target Django's Form Fields */
+    input[type="text"], input[type="password"], input[type="email"], select {
+        border-left: none !important;
+        padding: 0.75rem 1rem;
+        border-color: #e5e7eb;
+        color: var(--text-slate);
+        font-size: 0.95rem;
+    }
+
+    .input-group-text {
+        background-color: #f9fafb;
+        border-right: none;
+        color: var(--brand-emerald);
+        padding-left: 1.25rem;
+        pointer-events: none;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, select:focus {
+        border-color: var(--brand-emerald);
+        box-shadow: 4px 0 0 0 var(--brand-emerald) inset, 0 0 0 4px rgba(16, 185, 129, 0.1);
+        outline: none;
+    }
+
+    /* Primary Button */
+    .btn-register {
+        background-color: var(--brand-emerald);
+        border: none;
+        padding: 0.9rem;
+        font-weight: 600;
+        border-radius: 0.75rem;
+        color: white;
+    }
+
+    .btn-register:hover {
+        background-color: var(--brand-emerald-dark);
+    }
+
+    .btn-outline-custom {
+        border: 2px solid var(--brand-emerald);
+        color: var(--brand-emerald);
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-outline-custom:hover {
+        background-color: var(--brand-emerald);
+        color: white;
+    }
+
+    .role-info {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+    }
+
+    /* Custom file input styling */
+    input[type="file"] {
+        position: relative;
+    }
+
+    input[type="file"]::-webkit-file-upload-button {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-right: none;
+        color: var(--brand-emerald);
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    input[type="file"]::-webkit-file-upload-button:hover {
+        background-color: var(--brand-emerald-light);
+        border-color: var(--brand-emerald);
+    }
+
+    input[type="file"]::-webkit-file-upload-button:before {
+        content: "\f1c1"; /* PDF icon unicode */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        margin-right: 0.5rem;
+        color: var(--brand-emerald);
+    }
+
+    input[type="file"]::-moz-file-upload-button {
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-right: none;
+        color: var(--brand-emerald);
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        cursor: pointer;
+    }
+
+    input[type="file"]::-moz-file-upload-button:before {
+        content: "\f1c1"; /* PDF icon unicode */
+        font-family: "Font Awesome 5 Free";
+        font-weight: 900;
+        margin-right: 0.5rem;
+        color: var(--brand-emerald);
+    }
+</style>
+
+<section class="auth-section d-flex align-items-center justify-content-center py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 d-flex flex-column align-items-center">
+
+                <div class="card register-card shadow-lg overflow-hidden" style="width: 100%; max-width: 800px;">
+
+                    <div class="card-header bg-white border-0 pt-4 pb-3 text-center">
+                        <div class="mb-3">
+                            <span class="icon-circle">
+                                <i class="fas fa-seedling fa-2x"></i>
+                            </span>
+                        </div>
+                        <h1 class="h4 fw-bold text-dark mb-2">Join Our Mission</h1>
+                        <p class="text-muted small mb-0">Create your account to start making a difference</p>
+                    </div>
+
+                    <div class="card-body px-4 py-4 px-md-5 py-md-4">
+
+                        {% if messages %}
+                            {% for message in messages %}
+                                {% if message.tags == 'error' %}
+                                <div class="alert alert-{{ message.tags }} border-0 shadow-sm small py-2 mb-4" role="alert">
+                                    <i class="fas fa-info-circle me-2 text-emerald"></i>{{ message }}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Username</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-at fa-sm"></i></span>
+                                        {{ form.username }}
+                                    </div>
+                                    {% if form.username.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.username.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope fa-sm"></i></span>
+                                        {{ form.email }}
+                                    </div>
+                                    {% if form.email.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.email.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">First Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user-tag fa-sm"></i></span>
+                                        {{ form.first_name }}
+                                    </div>
+                                    {% if form.first_name.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.first_name.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Last Name</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user-tag fa-sm"></i></span>
+                                        {{ form.last_name }}
+                                    </div>
+                                    {% if form.last_name.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.last_name.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock fa-sm"></i></span>
+                                        {{ form.password1 }}
+                                    </div>
+                                    {% if form.password1.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.password1.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Confirm Password</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-shield-alt fa-sm"></i></span>
+                                        {{ form.password2 }}
+                                    </div>
+                                    {% if form.password2.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.password2.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Phone</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone fa-sm"></i></span>
+                                        {{ form.phone }}
+                                    </div>
+                                    {% if form.phone.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.phone.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Role</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-users fa-sm"></i></span>
+                                        {{ form.role }}
+                                    </div>
+                                    <div class="role-info">
+                                        <small class="text-success"><i class="fas fa-utensils me-1"></i>Donor: Restaurants & Hotels</small><br>
+                                        <small class="text-info"><i class="fas fa-hands-helping me-1"></i>Receiver: NGO & Volunteers</small>
+                                    </div>
+                                    {% if form.role.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.role.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Government License Document</label>
+                                    <div class="input-group">
+                                        {{ form.license_document }}
+                                    </div>
+                                    <small class="text-muted">Upload government verified license (PDF only) - Optional</small>
+                                    {% if form.license_document.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.license_document.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label small text-uppercase">Location</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-map-marker-alt fa-sm"></i></span>
+                                        {{ form.location }}
+                                    </div>
+                                    {% if form.location.errors %}
+                                        <div class="text-danger small mt-1">{% for error in form.location.errors %}{{ error }}{% endfor %}</div>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="d-grid mb-4">
+                                <button type="submit" class="btn btn-register shadow-sm">
+                                    Create Account <i class="fas fa-arrow-right ms-2 small"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="text-center pt-4 border-top">
+                            <p class="text-muted small mb-3">Already have an account?</p>
+                            <a href="{% url 'accounts:login' %}" class="btn btn-outline-custom btn-sm px-4">
+                                Sign In Instead
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-muted" style="font-size: 0.75rem;">
+                    <i class="fas fa-shield-alt me-1 text-emerald"></i>
+                    Secured Registration Portal
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

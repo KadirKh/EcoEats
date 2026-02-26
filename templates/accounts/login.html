@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | Food Waste Redistribution{% endblock %}
+
+{% block content %}
+<style>
+    /* Professional Sustainability Palette */
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --text-slate: #1f2937;
+        --text-muted: #6b7280;
+        --bg-gradient: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .auth-section {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+    }
+
+    .login-card {
+        border-radius: 1.5rem;
+        background: #ffffff;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+
+    .icon-circle {
+        width: 72px;
+        height: 72px;
+        background-color: var(--brand-emerald-light);
+        color: var(--brand-emerald);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+    }
+
+    /* Form Overrides */
+    .form-label {
+        font-weight: 700;
+        color: var(--text-slate);
+        letter-spacing: 0.03em;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Target Django's Form Fields */
+    input[type="text"], input[type="password"] {
+        border-left: none !important;
+        padding: 0.75rem 1rem;
+        border-color: #e5e7eb;
+        color: var(--text-slate);
+        font-size: 0.95rem;
+    }
+
+    .input-group-text {
+        background-color: #f9fafb;
+        border-right: none;
+        color: var(--brand-emerald);
+        padding-left: 1.25rem;
+        pointer-events: none;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+        border-color: var(--brand-emerald);
+        box-shadow: 4px 0 0 0 var(--brand-emerald) inset, 0 0 0 4px rgba(16, 185, 129, 0.1);
+        outline: none;
+    }
+
+    /* Primary Button */
+    .btn-login {
+        background-color: var(--brand-emerald);
+        border: none;
+        padding: 0.9rem;
+        font-weight: 600;
+        border-radius: 0.75rem;
+        color: white;
+    }
+
+    .btn-login:hover {
+        background-color: var(--brand-emerald-dark);
+    }
+
+    .btn-outline-custom {
+        border: 2px solid var(--brand-emerald);
+        color: var(--brand-emerald);
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-outline-custom:hover {
+        background-color: var(--brand-emerald);
+        color: white;
+    }
+
+    .forgot-link {
+        color: var(--brand-emerald);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .forgot-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<section class="auth-section d-flex align-items-center justify-content-center py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 d-flex flex-column align-items-center">
+                
+                <div class="card login-card shadow-lg overflow-hidden" style="width: 100%; max-width: 420px;">
+                    
+                    <div class="card-header bg-white border-0 pt-5 pb-0 text-center">
+                        <div class="mb-3">
+                            <span class="icon-circle">
+                                <i class="fas fa-leaf fa-2x"></i>
+                            </span>
+                        </div>
+                        <h1 class="h4 fw-bold text-dark mb-1">Welcome Back</h1>
+                        <p class="text-muted small">Redistributing resources, reducing waste.</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        
+                        {% if messages %}
+                            {% for message in messages %}
+                                {% if message.tags == 'error' %}
+                                <div class="alert alert-{{ message.tags }} border-0 shadow-sm small py-2 mb-4" role="alert">
+                                    <i class="fas fa-info-circle me-2 text-emerald"></i>{{ message }}
+                                </div>
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase">Username</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="far fa-user fa-sm"></i></span>
+                                    {{ form.username }}
+                                </div>
+                                {% if form.username.errors %}
+                                    <div class="text-danger small mt-1">{% for error in form.username.errors %}{{ error }}{% endfor %}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small text-uppercase">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock fa-sm"></i></span>
+                                    {{ form.password }}
+                                </div>
+                                {% if form.password.errors %}
+                                    <div class="text-danger small mt-1">{% for error in form.password.errors %}{{ error }}{% endfor %}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-login shadow-sm" id="login-btn">
+                                    Sign In to Dashboard <i class="fas fa-arrow-right ms-2 small"></i>
+                                </button>
+                            </div>
+
+                            <div class="text-center mb-4">
+                                <a href="{% url 'password_reset' %}" class="small forgot-link">Forgot Password?</a>
+                            </div>
+                        </form>
+
+                        <div class="text-center pt-4 border-top">
+                            <p class="text-muted small mb-3">Don't have an account yet?</p>
+                            <a href="{% url 'accounts:register' %}" class="btn btn-outline-custom btn-sm px-4">
+                                Create New Account
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mt-4 text-muted" style="font-size: 0.75rem;">
+                    <i class="fas fa-shield-alt me-1 text-emerald"></i> 
+                    Secured Access Portal
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

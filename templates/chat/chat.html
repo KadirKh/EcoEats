@@ -1,0 +1,392 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat with {{ other_user.username }} | EcoEats{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #065f46;
+        --brand-emerald-light: #ecfdf5;
+        --slate-50: #f8fafc;
+        --slate-100: #f1f5f9;
+        --slate-200: #e2e8f0;
+        --slate-300: #cbd5e1;
+        --slate-500: #64748b;
+        --slate-600: #475569;
+        --slate-800: #1e293b;
+        --slate-900: #0f172a;
+        --transition: all 0.2s ease;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .chat-container {
+        background-color: #f0f2f5;
+        min-height: 100vh;
+        padding: 1rem 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    .chat-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        height: 80vh;
+        display: flex;
+        flex-direction: column;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .chat-header {
+        background: linear-gradient(135deg, #00a884 0%, #008f7a 100%);
+        color: white;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+    }
+
+    .chat-header::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .back-btn {
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: white;
+        padding: 0.5rem;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+    }
+
+    .back-btn:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.05);
+    }
+
+    .chat-user-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chat-user-info h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .chat-user-info p {
+        margin: 0.25rem 0 0 0;
+        font-size: 0.8rem;
+        opacity: 0.8;
+        font-weight: 400;
+    }
+
+    .messages-container {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1rem;
+        background: linear-gradient(135deg, #f0f2f5 0%, #e8f4fd 100%);
+        scroll-behavior: smooth;
+    }
+
+    .messages-container::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .messages-container::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .messages-container::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 3px;
+    }
+
+    .messages-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 0, 0, 0.3);
+    }
+
+    .message {
+        margin-bottom: 0.5rem;
+        display: flex;
+        padding: 0 0.5rem;
+    }
+
+    .message.sent {
+        justify-content: flex-end;
+    }
+
+    .message.received {
+        justify-content: flex-start;
+    }
+
+    .message-bubble {
+        max-width: 65%;
+        padding: 0.5rem 0.75rem;
+        border-radius: 18px;
+        position: relative;
+        word-wrap: break-word;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .message.sent .message-bubble {
+        background-color: #dcf8c6;
+        color: #303030;
+        border-bottom-right-radius: 4px;
+    }
+
+    .message.received .message-bubble {
+        background-color: white;
+        color: #303030;
+        border-bottom-left-radius: 4px;
+        border: 1px solid #e0e0e0;
+    }
+
+    .message-content {
+        margin-bottom: 0.25rem;
+    }
+
+    .message-time {
+        font-size: 0.7rem;
+        opacity: 0.6;
+        font-weight: 500;
+    }
+
+    .message.sent .message-time {
+        text-align: right;
+    }
+
+    .message-input-container {
+        padding: 0.75rem 1rem;
+        background: white;
+        border-top: 1px solid #e0e0e0;
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+        position: relative;
+    }
+
+    .message-input {
+        flex: 1;
+        border: 1px solid #e0e0e0;
+        border-radius: 25px;
+        padding: 0.75rem 1rem;
+        resize: none;
+        min-height: 40px;
+        max-height: 100px;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: var(--transition);
+        background: #f5f5f5;
+        outline: none;
+    }
+
+    .message-input::placeholder {
+        color: #999;
+        opacity: 1;
+    }
+
+    .message-input:focus {
+        border-color: var(--brand-emerald);
+        background: white;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
+    }
+
+    .send-btn {
+        background-color: var(--brand-emerald);
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        border-radius: 50%;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+        background-color: var(--brand-emerald-dark);
+        transform: scale(1.05);
+    }
+
+    .send-btn:active {
+        transform: scale(0.95);
+    }
+
+    .send-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    @media (max-width: 768px) {
+        .chat-container {
+            padding: 0;
+        }
+
+        .chat-card {
+            margin: 0;
+            height: 100vh;
+            border-radius: 0;
+        }
+
+        .chat-header {
+            padding: 0.5rem 0.75rem;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            font-size: 0.9rem;
+        }
+
+        .message-input-container {
+            padding: 0.5rem 0.75rem;
+        }
+
+        .message-input {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .chat-card {
+            height: 85vh;
+        }
+    }
+</style>
+
+<section class="chat-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-6">
+                <div class="chat-card">
+                    <div class="chat-header">
+                        <button class="back-btn" onclick="window.history.back()">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="chat-user-info">
+                            <h4>{{ other_user.username }}</h4>
+                            <p>Online</p>
+                        </div>
+                    </div>
+
+                    <div id="messages-container" class="messages-container">
+                        {% for message in messages %}
+                            <div class="message {% if message.sender == current_user %}sent{% else %}received{% endif %}">
+                                <div class="message-bubble">
+                                    <div class="message-content">{{ message.content }}</div>
+                                    <div class="message-time">{{ message.timestamp|date:"M d, g:i A" }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="message-input-container">
+                        <form method="post" style="display: flex; gap: 1rem; align-items: flex-end; width: 100%;">
+                            {% csrf_token %}
+                            <textarea name="content" class="message-input" placeholder="Type your message..." required></textarea>
+                            <button type="submit" class="send-btn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const otherUserId = {{ other_user.id|default:0 }};
+{% if messages %}
+let lastMessageId = {{ messages.last.id }};
+{% else %}
+let lastMessageId = 0;
+{% endif %}
+
+// Auto-resize textarea
+document.querySelector('.message-input').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 96) + 'px';
+});
+
+// Scroll to bottom of messages
+document.getElementById('messages-container').scrollTop = document.getElementById('messages-container').scrollHeight;
+
+// Polling for new messages
+let pollingInterval;
+
+function pollForMessages() {
+    fetch(`/chat/${otherUserId}/messages/?last_message_id=${lastMessageId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.messages && data.messages.length > 0) {
+                const messagesContainer = document.getElementById('messages-container');
+                let shouldScroll = false;
+
+                // Check if user is at bottom of chat
+                const isAtBottom = messagesContainer.scrollTop + messagesContainer.clientHeight >= messagesContainer.scrollHeight - 10;
+
+                data.messages.forEach(message => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = `message ${message.is_sent ? 'sent' : 'received'}`;
+                    messageElement.innerHTML = `
+                        <div class="message-bubble">
+                            <div class="message-content">${message.content}</div>
+                            <div class="message-time">${message.timestamp}</div>
+                        </div>
+                    `;
+                    messagesContainer.appendChild(messageElement);
+                    lastMessageId = Math.max(lastMessageId, message.id);
+                });
+
+                // Auto-scroll if user was at bottom
+                if (isAtBottom) {
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }
+        })
+        .catch(error => console.error('Polling error:', error));
+}
+
+// Start polling when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    pollingInterval = setInterval(pollForMessages, 3000); // Poll every 3 seconds
+});
+
+// Stop polling when page unloads
+window.addEventListener('beforeunload', function() {
+    if (pollingInterval) {
+        clearInterval(pollingInterval);
+    }
+});
+</script>
+{% endblock %}

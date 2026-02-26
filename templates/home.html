@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}EcoEats | Enterprise Food Redistribution Logistics{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --slate-900: #0f172a;
+        --slate-500: #64748b;
+        --border-color: #e2e8f0;
+    }
+
+    /* Hero Section Refinement */
+    .hero-bg {
+        background: radial-gradient(circle at 100% 0%, #f0fdf4 0%, #ffffff 100%);
+        overflow: hidden;
+    }
+
+    .hero-h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+        color: var(--slate-900);
+    }
+
+    .highlight-text {
+        color: var(--brand-emerald);
+        position: relative;
+        display: inline-block;
+    }
+
+    /* Visual Mockup Styling */
+    .marketplace-mockup {
+        background: white;
+        border-radius: 1.5rem;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+        transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+        transition: transform 0.5s ease;
+    }
+
+    .marketplace-mockup:hover {
+        transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    }
+
+    /* Stats Cards */
+    .stat-pill {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        height: 140px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .stat-pill:hover {
+        border-color: var(--brand-emerald);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1);
+    }
+
+    /* How it Works */
+    .step-card {
+        border: 1px solid transparent;
+        border-radius: 1.5rem;
+        background: white;
+        transition: all 0.3s ease;
+    }
+
+    .step-card:hover {
+        border-color: var(--brand-emerald-light);
+        background: #fafafa;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        background: var(--brand-emerald-light);
+        color: var(--brand-emerald);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+    }
+
+    .cta-gradient {
+        background: linear-gradient(135deg, var(--brand-emerald-dark) 0%, var(--slate-900) 100%);
+        border-radius: 2rem;
+    }
+
+    .extra-small { font-size: 0.75rem; }
+</style>
+
+<section class="hero-bg py-5 border-bottom">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="pe-lg-5">
+                    <span class="badge bg-emerald-light text-emerald-dark px-3 py-2 rounded-pill fw-bold extra-small mb-4 shadow-sm" style="background: var(--brand-emerald-light); color: var(--brand-emerald-dark);">
+                        <i class="fas fa-shield-check me-2"></i>GOVERNMENT VERIFIED LOGISTICS
+                    </span>
+                    <h1 class="hero-h1 mb-4">
+                        Surplus food is an <span class="highlight-text">asset</span>, not waste.
+                    </h1>
+                    <p class="lead text-muted mb-5" style="font-weight: 400; line-height: 1.6;">
+                        EcoEats provides enterprise-grade infrastructure to redistribute surplus resources to local communities in real-time. Secure, fast, and high-impact.
+                    </p>
+
+                    <div class="d-flex gap-3 flex-wrap mb-5">
+                        <a href="{% url 'accounts:register' %}" class="btn btn-brand btn-lg shadow-lg">
+                            Get Started Free <i class="fas fa-arrow-right ms-2 small"></i>
+                        </a>
+                        <a href="#how-it-works" class="btn btn-white border btn-lg px-4 fw-bold text-muted shadow-sm">
+                            How It Works
+                        </a>
+                    </div>
+
+                    <div class="pt-4 border-top">
+                        <p class="extra-small fw-bold text-muted text-uppercase mb-3 opacity-75">TRUSTED BY NETWORK PARTNERS</p>
+                        <div class="d-flex gap-4 align-items-center opacity-50 grayscale">
+                            <i class="fas fa-hotel fa-lg"></i>
+                            <i class="fas fa-utensils fa-lg"></i>
+                            <i class="fas fa-hand-holding-heart fa-lg"></i>
+                            <i class="fas fa-truck fa-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 d-none d-lg-block">
+                <div class="marketplace-mockup p-2">
+                    <div class="bg-slate-50 rounded-3 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+                            <div class="fw-bold text-dark small"><i class="fas fa-circle text-success me-2 extra-small"></i>Live Marketplace Feed</div>
+                            <div class="badge bg-light text-muted extra-small">UPDATED JUST NOW</div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center bg-white p-3 rounded-3 shadow-sm border mb-3">
+                            <div class="bg-emerald-light text-emerald p-2 rounded-2 me-3"><i class="fas fa-bread-slice"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small">Assorted Bakery Box</div>
+                                <div class="extra-small text-muted">15kg • Downtown Hub</div>
+                            </div>
+                            <span class="badge bg-success extra-small">AVAILABLE</span>
+                        </div>
+
+                        <div class="d-flex align-items-center bg-white p-3 rounded-3 shadow-sm border mb-3 opacity-75">
+                            <div class="bg-primary-light text-primary p-2 rounded-2 me-3"><i class="fas fa-carrot"></i></div>
+                            <div class="flex-grow-1">
+                                <div class="fw-bold small">Mixed Vegetables</div>
+                                <div class="extra-small text-muted">40kg • Westside Pantry</div>
+                            </div>
+                            <span class="badge bg-warning text-dark extra-small">CLAIMING...</span>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <div class="spinner-grow spinner-grow-sm text-success" role="status"></div>
+                            <span class="extra-small text-muted ms-2">Scanning for nearby surplus...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-pill">
+                    <div class="text-emerald-dark h2 fw-bold mb-1">10.4K+</div>
+                    <div class="extra-small text-muted fw-bold text-uppercase">Kilograms Redistributed</div>
+                    <p class="small text-muted mt-2 mb-0">Total food resources diverted from landfills this year.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-pill">
+                    <div class="text-emerald-dark h2 fw-bold mb-1">842</div>
+                    <div class="extra-small text-muted fw-bold text-uppercase">Verified Partners</div>
+                    <p class="small text-muted mt-2 mb-0">Active hotels, restaurants, and NGOs in the ecosystem.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-pill">
+                    <div class="text-emerald-dark h2 fw-bold mb-1">15.2 Tonnes</div>
+                    <div class="extra-small text-muted fw-bold text-uppercase">CO2e Offset</div>
+                    <p class="small text-muted mt-2 mb-0">Calculated environmental impact of our network's logistics.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="py-5" style="background-color: var(--slate-50);">
+    <div class="container py-5">
+        <div class="text-center mb-5 pb-lg-4">
+            <h6 class="text-emerald fw-bold text-uppercase extra-small mb-2" style="letter-spacing: 0.1em; color: var(--brand-emerald);">Operational Protocol</h6>
+            <h2 class="fw-bold text-dark h1">The Redistribution Lifecycle</h2>
+            <p class="text-muted mx-auto" style="max-width: 550px;">A secure three-stage pipeline ensuring food safety and logistical speed.</p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-4">
+                <div class="card step-card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 p-xl-5">
+                        <div class="step-number">01</div>
+                        <h5 class="fw-bold text-dark mb-3">Enterprise Listing</h5>
+                        <p class="small text-muted mb-0" style="line-height: 1.6;">
+                            Donors log surplus inventory with automated safety parameters, including thermal data, allergen info, and exact pickup windows.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card step-card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 p-xl-5">
+                        <div class="step-number">02</div>
+                        <h5 class="fw-bold text-dark mb-3">Smart Matching</h5>
+                        <p class="small text-muted mb-0" style="line-height: 1.6;">
+                            Verified receivers utilize spatial filtering to identify resources within their logistical radius and submit automated pickup bids.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card step-card shadow-sm border-0 h-100">
+                    <div class="card-body p-4 p-xl-5">
+                        <div class="step-number">03</div>
+                        <h5 class="fw-bold text-dark mb-3">Impact Verification</h5>
+                        <p class="small text-muted mb-0" style="line-height: 1.6;">
+                            Handover is authenticated via secure digital tickets. Real-time data is then pushed to sustainability dashboards for corporate CSR reporting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container py-lg-5">
+        <div class="cta-gradient p-5 text-center text-white shadow-2xl">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold h1 mb-4">Scale your social impact today.</h2>
+                    <p class="mb-5 opacity-75 lead">Join the network of verified organizations building a circular food economy.</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg px-5 fw-bold text-emerald shadow-sm">
+                            Create Account
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-5 fw-bold border-2">
+                            Contact Sales
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

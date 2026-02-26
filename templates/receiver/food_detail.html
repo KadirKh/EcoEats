@@ -1,0 +1,393 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ food.food_name }} | EcoEats{% endblock %}
+
+
+
+{% block content %}
+<style>
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --slate-bg: #f8fafc;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --border-color: #e2e8f0;
+    }
+
+    .dashboard-wrapper {
+        background-color: var(--slate-bg);
+        min-height: 100vh;
+        font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Detail Cards */
+    .detail-card {
+        background: white;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border-color);
+    }
+
+
+
+    .spec-box {
+        background-color: #f8fafc;
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        border: 1px solid #f1f5f9;
+        transition: transform 0.2s ease;
+    }
+
+    .icon-square {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Safety Meter */
+    .safety-display {
+        background: white;
+        border-radius: 1.25rem;
+        border: 1px solid var(--border-color);
+        text-align: center;
+    }
+
+    #mainTime {
+        font-size: 3.5rem;
+        letter-spacing: -2px;
+        line-height: 1;
+        color: var(--text-main);
+    }
+
+    /* Timeline Table */
+    .timeline-table th {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        border: none;
+    }
+
+    .timeline-table td {
+        padding: 1rem 0;
+        color: var(--text-main);
+        font-size: 0.9rem;
+    }
+
+    /* Donor Profile */
+    .donor-profile-card {
+        background: var(--brand-emerald-light);
+        border-radius: 1rem;
+        padding: 1.5rem;
+    }
+
+    .donor-avatar-lg {
+        width: 60px;
+        height: 60px;
+        background: var(--brand-emerald);
+        color: white;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.5rem;
+        box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Form Elements */
+    .form-label-custom {
+        font-size: 0.7rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+    }
+
+    input[type="text"], input[type="datetime-local"], textarea {
+        background-color: #f1f5f9 !important;
+        border: 1px solid transparent !important;
+        border-radius: 0.75rem !important;
+        padding: 0.65rem 1rem !important;
+        font-size: 0.9rem !important;
+    }
+
+    input:focus, textarea:focus {
+        background-color: white !important;
+        border-color: var(--brand-emerald) !important;
+        box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1) !important;
+        outline: none;
+    }
+
+    .btn-confirm {
+        background-color: var(--brand-emerald);
+        color: white;
+        font-weight: 700;
+        border-radius: 0.75rem;
+        padding: 1rem;
+        transition: all 0.3s;
+    }
+
+    .btn-confirm:hover {
+        background-color: var(--brand-emerald-dark);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+    }
+
+    .extra-small { font-size: 0.7rem; }
+</style>
+
+<div class="dashboard-wrapper py-5">
+    <div class="container-fluid px-md-5">
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb extra-small fw-bold text-uppercase mb-2">
+                        <li class="breadcrumb-item"><a href="{% url 'receiver:dashboard' %}" class="text-muted text-decoration-none">Surplus Marketplace</a></li>
+                        <li class="breadcrumb-item active text-emerald">Listing Details</li>
+                    </ol>
+                </nav>
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                    <h1 class="h3 fw-bold text-dark mb-0">
+                        {{ food.food_name }}
+                    </h1>
+                    <span class="badge bg-white border text-muted px-3 py-2 rounded-pill fw-bold extra-small shadow-sm">
+                        <i class="fas fa-fingerprint text-emerald me-1"></i> ID: #FL-{{ food.id|add:"4000" }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 d-flex">
+            <div class="col-lg-8">
+                <div class="card detail-card shadow-sm border-0 mb-4">
+                    <div class="card-body p-4 p-md-5">
+                        <h6 class="text-muted fw-bold text-uppercase extra-small mb-4" style="letter-spacing: 0.1em;">Technical Specifications</h6>
+                        
+                        <div class="row g-4 mb-5">
+                            <div class="col-md-6">
+                                <div class="spec-box d-flex align-items-center">
+                                    <div class="icon-square me-3 text-success">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <div>
+                                        <div class="extra-small text-muted text-uppercase fw-bold">Dietary Type</div>
+                                        <div class="fw-bold text-dark">{{ food.get_food_type_display }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="spec-box d-flex align-items-center">
+                                    <div class="icon-square me-3 text-primary">
+                                        <i class="fas fa-boxes"></i>
+                                    </div>
+                                    <div>
+                                        <div class="extra-small text-muted text-uppercase fw-bold">Total Volume</div>
+                                        <div class="fw-bold text-dark">{{ food.quantity }} Units/Kg</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mb-5">
+                            <table class="table timeline-table">
+                                <thead>
+                                    <tr>
+                                        <th>Safety Logistics Milestone</th>
+                                        <th>Recorded Timestamp</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-bottom">
+                                        <td class="fw-bold text-dark"><i class="far fa-clock text-emerald me-2"></i> Preparation Time</td>
+                                        <td class="text-secondary">Dec 29, 2025 at <span class="fw-bold">16:11</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-bold text-dark"><i class="fas fa-hourglass-end text-danger me-2"></i> Safety Expiry</td>
+                                        <td class="text-secondary">Dec 30, 2025 at <span class="fw-bold text-danger">16:11</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        {% if food.notes %}
+                        <div class="mb-5">
+                            <h6 class="text-muted fw-bold text-uppercase extra-small mb-3">Handling Instructions</h6>
+                            <div class="p-4 border rounded-3 bg-light-soft" style="background-color: #fcfdfe; border-style: dashed !important;">
+                                <p class="text-secondary mb-0 italic" style="font-style: italic; line-height: 1.6;">
+                                    "{{ food.notes }}"
+                                </p>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="donor-profile-card d-flex align-items-center">
+                            <div class="donor-avatar-lg me-4">
+                                {{ food.donor.username|slice:":1"|upper }}
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1 text-emerald-dark">Verified Donor: {{ food.donor.username }}</h6>
+                                <p class="small text-muted mb-2">
+                                    <i class="fas fa-shield-alt text-emerald me-1"></i> Food Safety Certified Redistribution Partner
+                                </p>
+                                <span class="badge bg-white text-success extra-small fw-bold border">
+                                    <i class="fas fa-check-circle me-1"></i> HIGHLY RESPONSIVE
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-flex flex-column gap-4">
+                <!-- Pickup Location & Navigation -->
+                <div class="card detail-card shadow-sm border-0 h-100">
+                    <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+                        <h6 class="fw-bold text-uppercase extra-small text-muted mb-0">
+                            <i class="fas fa-map-marker-alt text-emerald me-2"></i>Pickup Location & Navigation
+                        </h6>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <div class="extra-small text-muted text-uppercase fw-bold mb-2">Pickup Address</div>
+                            <div class="small fw-bold text-dark">{{ food.pickup_location }}</div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button id="get-directions" class="btn btn-outline-primary btn-sm w-100">
+                                    <i class="fas fa-route me-1"></i>Get Directions
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button id="open-maps" class="btn btn-outline-secondary btn-sm w-100">
+                                    <i class="fas fa-external-link-alt me-1"></i>Open in Maps
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card detail-card shadow-lg border-0 h-100" style="border-top: 5px solid var(--brand-emerald) !important;">
+                    <div class="card-body p-4">
+                        {% if not has_requested %}
+                        <h5 class="fw-bold text-dark mb-4">Secure this Listing</h5>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label class="form-label-custom">Primary Contact Person</label>
+                                {{ form.contact_person }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Contact Number</label>
+                                {{ form.contact_number }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label-custom">Proposed Arrival Time</label>
+                                {{ form.pickup_time }}
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label-custom">Logistics Note (Optional)</label>
+                                {{ form.notes }}
+                                <div class="extra-small text-muted mt-2">Mention vehicle number or helper count.</div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-confirm shadow-lg">
+                                    CONFIRM CLAIM REQUEST
+                                </button>
+                            </div>
+                        </form>
+                        {% else %}
+                        <div class="text-center py-4">
+                            <div class="bg-emerald-light text-emerald rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-check fa-lg"></i>
+                            </div>
+                            <h5 class="fw-bold">Request Logged</h5>
+                            <p class="small text-muted mb-4">You have successfully requested this surplus. The donor has been notified to approve your arrival time.</p>
+                            <a href="{% url 'receiver:dashboard' %}" class="btn btn-white border btn-sm px-4 fw-bold text-muted">Back to Marketplace</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const expiryDate = new Date('{{ food.expiry_time|date:"Y/m/d H:i:s" }}').getTime();
+    const preparedDate = new Date('{{ food.prepared_time|date:"Y/m/d H:i:s" }}').getTime();
+    const totalWindow = expiryDate - preparedDate;
+
+    function updateSafetyMeter() {
+        const now = new Date().getTime();
+        const remaining = expiryDate - now;
+        const elapsed = now - preparedDate;
+
+        const timeDisplay = document.getElementById('mainTime');
+        const unitDisplay = document.getElementById('mainUnit');
+        const progress = document.getElementById('safetyProgress');
+        const statusText = document.getElementById('safetyStatus');
+
+        if (remaining < 0) {
+            timeDisplay.innerText = "0";
+            unitDisplay.innerText = "EXPIRED";
+            statusText.innerText = "UNSAFE FOR REDISTRIBUTION";
+            statusText.className = "extra-small fw-bold text-danger";
+            progress.style.width = "100%";
+            progress.className = "progress-bar bg-danger";
+            return;
+        }
+
+        const hours = Math.floor(remaining / (1000 * 60 * 60));
+        const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+        const progressPercent = Math.min((elapsed / totalWindow) * 100, 100);
+
+        timeDisplay.innerText = hours > 0 ? hours : minutes;
+        unitDisplay.innerText = hours > 0 ? (hours === 1 ? 'Hour Remaining' : 'Hours Remaining') : 'Minutes Remaining';
+        progress.style.width = progressPercent + "%";
+
+        // Color Tier Logic
+        if (progressPercent < 50) {
+            statusText.innerText = "Optimal Freshness";
+            statusText.className = "extra-small fw-bold text-success";
+            progress.style.backgroundColor = "#10b981";
+        } else if (progressPercent < 80) {
+            statusText.innerText = "Safety Window Closing";
+            statusText.className = "extra-small fw-bold text-warning";
+            progress.style.backgroundColor = "#f59e0b";
+        } else {
+            statusText.innerText = "Urgent: Expedite Pickup";
+            statusText.className = "extra-small fw-bold text-danger";
+            progress.style.backgroundColor = "#ef4444";
+        }
+    }
+
+    updateSafetyMeter();
+    setInterval(updateSafetyMeter, 60000); // Update every minute
+});
+
+// Navigation functionality
+document.getElementById('get-directions').addEventListener('click', function() {
+    const address = '{{ food.pickup_location|escapejs }}';
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+    window.open(url, '_blank');
+});
+
+document.getElementById('open-maps').addEventListener('click', function() {
+    const address = '{{ food.pickup_location|escapejs }}';
+    const url = `https://maps.google.com/maps?q=${encodeURIComponent(address)}`;
+    window.open(url, '_blank');
+});
+</script>
+{% endblock %}
