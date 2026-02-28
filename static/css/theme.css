@@ -28,8 +28,24 @@ html[data-theme="dark"] {
 }
 
 html[data-theme="dark"] body {
-    background-color: var(--slate-50);
+    background-color: #0b1220 !important;
     color: var(--slate-800);
+    /* Override Bootstrap 5.3 body-bg variable */
+    --bs-body-bg: #0b1220;
+    --bs-body-color: #e2e8f0;
+}
+
+html[data-theme="dark"] main,
+html[data-theme="dark"] .dashboard-wrapper {
+    background-color: #0b1220 !important;
+    min-height: 100vh;
+}
+
+/* style.css sets a light gradient on .dashboard-container — kill it in dark mode */
+html[data-theme="dark"] .dashboard-container {
+    background: #0b1220 !important;
+    background-image: none !important;
+    color: #e2e8f0;
 }
 
 /* Bootstrap utility classes are used heavily across templates (text-dark/bg-white/etc).
@@ -239,4 +255,489 @@ html[data-theme="dark"] footer .footer-heading {
 /* Hero section uses a light gradient; swap to a darker one */
 html[data-theme="dark"] .hero-section {
     background: linear-gradient(135deg, rgba(6, 95, 70, 0.22) 0%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+/* CTA card: pin gradient to explicit dark colors so remapped CSS vars don't bleed in */
+html[data-theme="dark"] .cta-gradient {
+    background: linear-gradient(135deg, #059669 0%, #0f172a 100%) !important;
+}
+
+/* "Create Account" btn inside cta-gradient: ensure text stays readable */
+html[data-theme="dark"] .cta-gradient .btn-light {
+    background-color: #ffffff !important;
+    color: #059669 !important;
+    border-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .cta-gradient .btn-outline-light {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.75) !important;
+}
+
+html[data-theme="dark"] .cta-gradient .btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Admin Dashboard Specific */
+html[data-theme="dark"] .admin-dashboard-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .chart-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .chart-header,
+html[data-theme="dark"] .action-header {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .chart-header h5,
+html[data-theme="dark"] .action-header h5 {
+    color: var(--slate-900) !important;
+}
+
+/* stat-card dark mode */
+html[data-theme="dark"] .stat-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .stat-title {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .stat-value {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .stat-description {
+    color: var(--slate-500) !important;
+}
+
+/* action-header subtitle text */
+html[data-theme="dark"] .action-header p {
+    color: var(--slate-500) !important;
+}
+
+/* action-body muted text */
+html[data-theme="dark"] .action-body p.text-muted {
+    color: var(--slate-500) !important;
+}
+
+/* chart-header subtitle text */
+html[data-theme="dark"] .chart-header p.text-muted {
+    color: var(--slate-500) !important;
+}
+
+/* =============================================
+   View Users Page (adminpanel/view_users.html)
+   ============================================= */
+html[data-theme="dark"] .users-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .users-table-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .table-header {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .table-header h5 {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .users-table thead th {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: var(--slate-500) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .users-table tbody td {
+    border-bottom-color: var(--border-color) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .users-table tbody tr:hover {
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+html[data-theme="dark"] .users-table .fw-medium {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   View Food Listings Page (adminpanel/view_food_listings.html)
+   ====================================================== */
+html[data-theme="dark"] .dashboard-wrapper {
+    background-color: var(--slate-50) !important;
+}
+
+html[data-theme="dark"] .search-container {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .custom-table-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .custom-table-card .table thead th {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    color: var(--slate-500) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .custom-table-card .table tbody td {
+    border-bottom-color: var(--border-color) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .custom-table-card .table tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.05) !important;
+}
+
+html[data-theme="dark"] .custom-table-card .fw-bold.text-dark {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .custom-table-card .small.fw-bold.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Donor Manage Food Page (donor/manage_food.html)
+   ====================================================== */
+html[data-theme="dark"] .manage-food-section {
+    background: var(--bg-gradient) !important;
+}
+
+/* Outer wrapper card */
+html[data-theme="dark"] .manage-food-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Bootstrap bg-white card-header */
+html[data-theme="dark"] .manage-food-card .card-header {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Individual food listing cards */
+html[data-theme="dark"] .food-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Food card header strip */
+html[data-theme="dark"] .food-card-header {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Food name and any text-dark inside card header/body */
+html[data-theme="dark"] .food-card h5.text-dark,
+html[data-theme="dark"] .food-card .fw-bold.text-dark,
+html[data-theme="dark"] .food-card .text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* Info grid items */
+html[data-theme="dark"] .info-item {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .info-label {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .info-value {
+    color: var(--slate-900) !important;
+}
+
+/* Progress bar track */
+html[data-theme="dark"] .custom-progress {
+    background-color: rgba(226, 232, 240, 0.1) !important;
+}
+
+/* Stats summary count and any other text-dark on the page */
+html[data-theme="dark"] .manage-food-section .text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Receiver Dashboard (receiver/dashboard.html)
+   ====================================================== */
+html[data-theme="dark"] .receiver-portal-section {
+    background: var(--bg-gradient) !important;
+}
+
+/* Outer portal card */
+html[data-theme="dark"] .portal-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .portal-card .card-header {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Filter section */
+html[data-theme="dark"] .filter-section {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .filter-section .text-dark {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .form-control-custom {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .form-control-custom::placeholder {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .form-select-custom {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .input-group-text {
+    background: transparent !important;
+    border-color: var(--border-color) !important;
+}
+
+/* View toggle (Map/List buttons) */
+html[data-theme="dark"] .view-toggle {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .toggle-btn {
+    color: var(--slate-500) !important;
+}
+
+/* Pipeline section */
+html[data-theme="dark"] .pipeline-section {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .pipeline-chip {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .pipeline-chip .fw-bold.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* Food listing cards */
+html[data-theme="dark"] .receiver-portal-section .food-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .receiver-portal-section .food-card-header {
+    background: rgba(16, 185, 129, 0.08) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Donor tag chip */
+html[data-theme="dark"] .donor-tag {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Food name, any text-dark in cards */
+html[data-theme="dark"] .receiver-portal-section .food-card .text-dark,
+html[data-theme="dark"] .receiver-portal-section .food-card .fw-bold.text-dark,
+html[data-theme="dark"] .receiver-portal-section .food-card h5.text-dark,
+html[data-theme="dark"] .receiver-portal-section .food-card h6.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* Quantity badge */
+html[data-theme="dark"] .badge-quantity {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-900) !important;
+}
+
+/* Location box */
+html[data-theme="dark"] .location-box {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .location-box .fw-bold.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* Empty state */
+html[data-theme="dark"] .empty-state {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .empty-state .text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Receiver Food Detail / Requesting Page (receiver/food_detail.html)
+   ====================================================== */
+html[data-theme="dark"] .dashboard-wrapper {
+    background-color: #0d1117 !important;
+}
+
+/* Main detail card (Technical Specs, Timeline, Donor) */
+html[data-theme="dark"] .detail-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .detail-card .card-header {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Spec boxes (Dietary Type / Total Volume) */
+html[data-theme="dark"] .spec-box {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Icon square inside spec-box */
+html[data-theme="dark"] .icon-square {
+    background: rgba(15, 23, 42, 0.7) !important;
+}
+
+/* Text-dark inside detail card */
+html[data-theme="dark"] .detail-card .text-dark,
+html[data-theme="dark"] .detail-card .fw-bold.text-dark,
+html[data-theme="dark"] .detail-card h5.text-dark,
+html[data-theme="dark"] .detail-card h6.text-dark,
+html[data-theme="dark"] .detail-card h1.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* Page title (food name) */
+html[data-theme="dark"] h1.text-dark,
+html[data-theme="dark"] h3.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* ID badge */
+html[data-theme="dark"] .badge.bg-white {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Timeline table */
+html[data-theme="dark"] .timeline-table td {
+    color: var(--slate-900) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .timeline-table .border-bottom {
+    border-bottom-color: var(--border-color) !important;
+}
+
+/* Handling instructions dashed box */
+html[data-theme="dark"] .detail-card .border.rounded-3 {
+    background-color: rgba(15, 23, 42, 0.4) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Donor profile card (green light bg) */
+html[data-theme="dark"] .donor-profile-card {
+    background: rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Responsive badge inside donor card */
+html[data-theme="dark"] .donor-profile-card .badge.bg-white {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Form inputs — override the !important in page's inline style */
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="datetime-local"],
+html[data-theme="dark"] textarea {
+    background-color: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-900) !important;
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] input[type="text"]:focus,
+html[data-theme="dark"] input[type="datetime-local"]:focus,
+html[data-theme="dark"] textarea:focus {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border-color: #10b981 !important;
+}
+
+/* Claim form panel (green top-border card) */
+html[data-theme="dark"] .detail-card.shadow-lg {
+    background: rgba(15, 23, 42, 0.7) !important;
+}
+
+html[data-theme="dark"] .detail-card.shadow-lg .text-dark,
+html[data-theme="dark"] .detail-card.shadow-lg .fw-bold.text-dark,
+html[data-theme="dark"] .detail-card.shadow-lg h5.text-dark {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Donor View Requests Page (donor/view_requests.html)
+   ====================================================== */
+html[data-theme="dark"] .dashboard-container {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .page-header {
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .page-title {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .request-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .requester-name {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .detail-label {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .detail-value {
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .no-requests {
+    color: var(--slate-500) !important;
 }

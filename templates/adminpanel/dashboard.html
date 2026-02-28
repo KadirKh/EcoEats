@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+﻿{% extends 'base.html' %}
 {% load static %}
 
 {% block title %}Admin Dashboard | EcoDistribute{% endblock %}
@@ -259,8 +259,6 @@
             padding: 1.5rem;
         }
     }
-
-
 </style>
 
 <section class="admin-dashboard-section">
@@ -271,7 +269,8 @@
                 <!-- Welcome Header -->
                 <div class="welcome-header">
                     <div class="d-flex align-items-center gap-3 mb-3">
-                        <span style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
+                        <span
+                            style="width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;">
                             <i class="fas fa-crown fa-lg"></i>
                         </span>
                         <div>
@@ -279,7 +278,8 @@
                             <p class="mb-0">Hello {{ user.username }}, you are logged in as an admin.</p>
                         </div>
                     </div>
-                    <p class="small opacity-75 mb-0">Monitor system performance, manage users, and oversee food redistribution activities.</p>
+                    <p class="small opacity-75 mb-0">Monitor system performance, manage users, and oversee food
+                        redistribution activities.</p>
                 </div>
 
                 <!-- Statistics Cards -->
@@ -358,7 +358,8 @@
                             <p>View and manage all users in the system</p>
                         </div>
                         <div class="action-body">
-                            <p class="text-muted mb-3">Monitor user accounts, roles, and activity across the platform.</p>
+                            <p class="text-muted mb-3">Monitor user accounts, roles, and activity across the platform.
+                            </p>
                             <a href="{% url 'adminpanel:view_users' %}" class="btn-admin">
                                 <i class="fas fa-users me-2"></i>View Users
                             </a>
@@ -374,7 +375,8 @@
                             <p>View all food listings in the system</p>
                         </div>
                         <div class="action-body">
-                            <p class="text-muted mb-3">Oversee all food donations, track status, and manage listings.</p>
+                            <p class="text-muted mb-3">Oversee all food donations, track status, and manage listings.
+                            </p>
                             <a href="{% url 'adminpanel:view_food_listings' %}" class="btn-admin">
                                 <i class="fas fa-list me-2"></i>View Food Listings
                             </a>
@@ -404,154 +406,111 @@
     </div>
 </section>
 
+<script id="chart-data" type="application/json">
+{
+    "foodSavedLabels": {{ food_saved_labels|safe }},
+    "foodSavedValues": {{ food_saved_values|safe }},
+    "donationLabels": {{ donation_trends_labels|safe }},
+    "donationValues": {{ donation_trends_values|safe }}
+}
+</script>
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    try {
-        // Food Saved Per Day Chart
-        const foodSavedCtx = document.getElementById('foodSavedChart');
-        if (foodSavedCtx) {
-            const foodSavedLabels = {{ food_saved_labels|safe }};
-            const foodSavedValues = {{ food_saved_values|safe }};
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            const chartData = JSON.parse(document.getElementById('chart-data').textContent);
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const gridColor = isDark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(16, 185, 129, 0.1)';
+            const tickColor = isDark ? '#94a3b8' : '#6b7280';
 
-            new Chart(foodSavedCtx, {
-                type: 'line',
-                data: {
-                    labels: foodSavedLabels,
-                    datasets: [{
-                        label: 'Food Saved',
-                        data: foodSavedValues,
-                        borderColor: 'var(--brand-emerald)',
-                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: 'var(--brand-emerald)',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 6,
-                        pointHoverRadius: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            enabled: true,
-                            mode: 'index',
-                            intersect: false,
-                            callbacks: {
-                                title: function(context) {
-                                    return 'Date: ' + context[0].label;
-                                },
-                                label: function(context) {
-                                    return 'Food Saved: ' + context.parsed.y;
+            const foodSavedCtx = document.getElementById('foodSavedChart');
+            if (foodSavedCtx) {
+                new Chart(foodSavedCtx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.foodSavedLabels,
+                        datasets: [{
+                            label: 'Food Saved',
+                            data: chartData.foodSavedValues,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: isDark ? '#1e293b' : '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: true, mode: 'index', intersect: false,
+                                callbacks: {
+                                    title: function (c) { return 'Date: ' + c[0].label; },
+                                    label: function (c) { return 'Food Saved: ' + c.parsed.y; }
                                 }
                             }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: 'rgba(16, 185, 129, 0.1)'
-                            },
-                            ticks: {
-                                color: 'var(--text-muted)'
-                            }
                         },
-                        x: {
-                            display: false, // Hide x-axis labels
-                            grid: {
-                                color: 'rgba(16, 185, 129, 0.1)'
-                            }
-                        }
-                    },
-                    interaction: {
-                        intersect: false,
-                        mode: 'index'
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+                            x: { display: false, grid: { color: gridColor } }
+                        },
+                        interaction: { intersect: false, mode: 'index' }
                     }
-                }
-            });
-        }
+                });
+            }
 
-        // Donation Trends Chart
-        const donationTrendsCtx = document.getElementById('donationTrendsChart');
-        if (donationTrendsCtx) {
-            const donationTrendsLabels = {{ donation_trends_labels|safe }};
-            const donationTrendsValues = {{ donation_trends_values|safe }};
-
-            new Chart(donationTrendsCtx, {
-                type: 'line',
-                data: {
-                    labels: donationTrendsLabels,
-                    datasets: [{
-                        label: 'Donations',
-                        data: donationTrendsValues,
-                        borderColor: 'var(--brand-emerald)',
-                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4,
-                        pointBackgroundColor: 'var(--brand-emerald)',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 6,
-                        pointHoverRadius: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            enabled: true,
-                            mode: 'index',
-                            intersect: false,
-                            callbacks: {
-                                title: function(context) {
-                                    return 'Date: ' + context[0].label;
-                                },
-                                label: function(context) {
-                                    return 'Donations: ' + context.parsed.y;
+            const donationTrendsCtx = document.getElementById('donationTrendsChart');
+            if (donationTrendsCtx) {
+                new Chart(donationTrendsCtx, {
+                    type: 'line',
+                    data: {
+                        labels: chartData.donationLabels,
+                        datasets: [{
+                            label: 'Donations',
+                            data: chartData.donationValues,
+                            borderColor: '#10b981',
+                            backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#10b981',
+                            pointBorderColor: isDark ? '#1e293b' : '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: true, mode: 'index', intersect: false,
+                                callbacks: {
+                                    title: function (c) { return 'Date: ' + c[0].label; },
+                                    label: function (c) { return 'Donations: ' + c.parsed.y; }
                                 }
                             }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: 'rgba(16, 185, 129, 0.1)'
-                            },
-                            ticks: {
-                                color: 'var(--text-muted)'
-                            }
                         },
-                        x: {
-                            display: false, // Hide x-axis labels
-                            grid: {
-                                color: 'rgba(16, 185, 129, 0.1)'
-                            }
-                        }
-                    },
-                    interaction: {
-                        intersect: false,
-                        mode: 'index'
+                        scales: {
+                            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } },
+                            x: { display: false, grid: { color: gridColor } }
+                        },
+                        interaction: { intersect: false, mode: 'index' }
                     }
-                }
-            });
+                });
+            }
+        } catch (e) {
+            console.warn('Failed to initialize charts:', e);
         }
-    } catch (e) {
-        console.warn('Failed to initialize charts:', e);
-    }
-});
+    });
 </script>
 
 {% endblock %}

@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +25,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
-    <link rel="stylesheet" href="{% static 'css/theme.css' %}?v=1">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}?v=9">
 
     <style>
         :root {
@@ -138,7 +139,7 @@
         footer {
             background-color: var(--slate-900);
             color: #f1f5f9;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .footer-heading {
@@ -167,7 +168,7 @@
         .social-btn {
             width: 36px;
             height: 36px;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             border-radius: 8px;
             display: flex;
             align-items: center;
@@ -182,9 +183,12 @@
             transform: translateY(-3px);
         }
 
-        .extra-small { font-size: 0.7rem; }
+        .extra-small {
+            font-size: 0.7rem;
+        }
     </style>
 </head>
+
 <body class="d-flex flex-column min-vh-100">
 
     <nav class="navbar navbar-expand-lg sticky-top py-0">
@@ -196,7 +200,8 @@
                 <span>EcoEats</span>
             </a>
 
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
                 <i class="fas fa-bars-staggered"></i>
             </button>
 
@@ -205,39 +210,41 @@
                     <li class="nav-item"><a class="nav-link" href="{% url 'accounts:home' %}">Home</a></li>
 
                     <li class="nav-item ms-lg-2">
-                        <button
-                            type="button"
-                            class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2"
-                            id="themeToggle"
-                            aria-pressed="false"
-                        >
+                        <button type="button" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-2"
+                            id="themeToggle" aria-pressed="false">
                             <i class="fa-solid fa-moon" id="themeToggleIcon" aria-hidden="true"></i>
                             <span id="themeToggleText">Dark</span>
                         </button>
                     </li>
 
                     {% if user.is_authenticated %}
-                        <li class="nav-item dropdown ms-lg-3">
-                            <a class="nav-link dropdown-toggle user-profile-pill d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                                <div class="avatar-small me-2 shadow-sm">
-                                    {{ user.username|slice:":1"|upper }}
-                                </div>
-                                <span class="fw-bold">{{ user.username }}</span>
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-2">
-                                <li><a class="dropdown-item py-2" href="{% url 'accounts:profile' %}"><i class="far fa-user-circle me-2 text-emerald"></i>My Profile</a></li>
-                                <li><a class="dropdown-item py-2" href="{% url 'accounts:dashboard' %}"><i class="fas fa-columns me-2 text-emerald"></i>Dashboard</a></li>
-                                <li><hr class="dropdown-divider opacity-50"></li>
-                                <li><a class="dropdown-item py-2 text-danger fw-bold" href="{% url 'accounts:logout' %}"><i class="fas fa-power-off me-2"></i>Sign Out</a></li>
-                            </ul>
-                        </li>
+                    <li class="nav-item dropdown ms-lg-3">
+                        <a class="nav-link dropdown-toggle user-profile-pill d-flex align-items-center" href="#"
+                            id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <div class="avatar-small me-2 shadow-sm">
+                                {{ user.username|slice:":1"|upper }}
+                            </div>
+                            <span class="fw-bold">{{ user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4 mt-2">
+                            <li><a class="dropdown-item py-2" href="{% url 'accounts:profile' %}"><i
+                                        class="far fa-user-circle me-2 text-emerald"></i>My Profile</a></li>
+                            <li><a class="dropdown-item py-2" href="{% url 'accounts:dashboard' %}"><i
+                                        class="fas fa-columns me-2 text-emerald"></i>Dashboard</a></li>
+                            <li>
+                                <hr class="dropdown-divider opacity-50">
+                            </li>
+                            <li><a class="dropdown-item py-2 text-danger fw-bold" href="{% url 'accounts:logout' %}"><i
+                                        class="fas fa-power-off me-2"></i>Sign Out</a></li>
+                        </ul>
+                    </li>
                     {% else %}
-                        <li class="nav-item ms-lg-3">
-                            <a class="nav-link px-3" href="{% url 'accounts:login' %}">Sign In</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="btn btn-brand btn-sm shadow-sm" href="{% url 'accounts:register' %}">Get Started</a>
-                        </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="nav-link px-3" href="{% url 'accounts:login' %}">Sign In</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-brand btn-sm shadow-sm" href="{% url 'accounts:register' %}">Get Started</a>
+                    </li>
                     {% endif %}
                 </ul>
             </div>
@@ -248,7 +255,8 @@
         {% block content %}{% endblock %}
     </main>
 
-    <footer class="py-3 mt-5" style="background-color: #ffffff; border-top: 1px solid var(--border-color); color: var(--slate-900);">
+    <footer class="py-3 mt-5"
+        style="background-color: #ffffff; border-top: 1px solid var(--border-color); color: var(--slate-900);">
         <div class="container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
                 <div class="d-flex align-items-center gap-3">
@@ -260,8 +268,10 @@
                     <span style="font-size: 0.75rem; color: var(--slate-500);">Building zero-waste infrastructure</span>
                 </div>
                 <div class="d-flex align-items-center gap-3">
-                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i class="fas fa-shield-halved me-1 text-emerald"></i> ISO 27001 Secure</span>
-                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i class="fas fa-server me-1 text-emerald"></i> System: Operational</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i
+                            class="fas fa-shield-halved me-1 text-emerald"></i> ISO 27001 Secure</span>
+                    <span style="font-size: 0.75rem; color: var(--slate-500);"><i
+                            class="fas fa-server me-1 text-emerald"></i> System: Operational</span>
                     <span style="font-size: 0.75rem; color: var(--slate-500);">© 2025 EcoDistribute</span>
                 </div>
             </div>
@@ -274,4 +284,5 @@
     <script src="{% static 'js/password-toggle.js' %}?v=1"></script>
 
 </body>
+
 </html>

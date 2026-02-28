@@ -94,8 +94,12 @@
     }
 
     .cta-gradient {
-        background: linear-gradient(135deg, var(--brand-emerald-dark) 0%, var(--slate-900) 100%);
+        background: linear-gradient(135deg, #059669 0%, #0f172a 100%);
         border-radius: 2rem;
+    }
+
+    html[data-theme="dark"] .cta-gradient {
+        background: linear-gradient(135deg, #059669 0%, #0f172a 100%) !important;
     }
 
     .extra-small { font-size: 0.75rem; }

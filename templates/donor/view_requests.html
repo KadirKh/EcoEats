@@ -120,7 +120,8 @@
         margin-top: 1.5rem;
     }
 
-    .btn-approve, .btn-reject {
+    .btn-approve,
+    .btn-reject {
         flex: 1;
         padding: 0.75rem 1rem;
         font-weight: 600;
@@ -226,9 +227,56 @@
             flex-direction: column;
         }
 
-        .btn-approve, .btn-reject {
+        .btn-approve,
+        .btn-reject {
             width: 100%;
         }
+    }
+
+    /* ── Dark mode overrides ─────────────────────────────────── */
+    html[data-theme="dark"] body,
+    html[data-theme="dark"] main,
+    html[data-theme="dark"] .dashboard-wrapper {
+        background-color: #0b1220 !important;
+    }
+
+    html[data-theme="dark"] .dashboard-container {
+        color: #e2e8f0;
+    }
+
+    html[data-theme="dark"] .page-header {
+        border-bottom-color: rgba(226, 232, 240, 0.12) !important;
+    }
+
+    html[data-theme="dark"] .page-title {
+        color: #f8fafc !important;
+    }
+
+    html[data-theme="dark"] .request-card {
+        background: rgba(15, 23, 42, 0.7) !important;
+        border-color: rgba(226, 232, 240, 0.12) !important;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    html[data-theme="dark"] .requester-name {
+        color: #f8fafc !important;
+    }
+
+    html[data-theme="dark"] .detail-label {
+        color: #94a3b8 !important;
+    }
+
+    html[data-theme="dark"] .detail-value {
+        color: #e2e8f0 !important;
+    }
+
+    html[data-theme="dark"] .no-requests {
+        color: #94a3b8 !important;
+    }
+
+    html[data-theme="dark"] .btn-back {
+        background-color: #334155 !important;
+        border-color: #334155 !important;
     }
 </style>
 
@@ -238,62 +286,62 @@
     </div>
 
     {% if requests %}
-        <div class="requests-grid">
-            {% for request in requests %}
-                <div class="request-card">
-                    <div class="request-card-body">
-                        <div class="status-badge status-{{ request.status }}">
-                            {{ request.get_status_display }}
-                        </div>
-                        <div class="requester-name">
-                            Request by {{ request.requester.username }}
-                        </div>
-                        <div class="details-grid">
-                            <div class="detail-item">
-                                <div class="detail-label">Requested At</div>
-                                <div class="detail-value">{{ request.requested_at|date:"M d, Y H:i" }}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Pickup Time</div>
-                                <div class="detail-value">{{ request.pickup_time|date:"M d, Y H:i" }}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Contact Person</div>
-                                <div class="detail-value">{{ request.contact_person }}</div>
-                            </div>
-                            <div class="detail-item">
-                                <div class="detail-label">Contact Number</div>
-                                <div class="detail-value">{{ request.contact_number }}</div>
-                            </div>
-                            {% if request.vehicle_info %}
-                                <div class="detail-item">
-                                    <div class="detail-label">Vehicle Info</div>
-                                    <div class="detail-value">{{ request.vehicle_info }}</div>
-                                </div>
-                            {% endif %}
-                            {% if request.message %}
-                                <div class="detail-item" style="grid-column: 1 / -1;">
-                                    <div class="detail-label">Message</div>
-                                    <div class="detail-value">{{ request.message }}</div>
-                                </div>
-                            {% endif %}
-                        </div>
-                        {% if request.status == 'pending' %}
-                            <div class="action-buttons">
-                                <a href="{% url 'donor:approve_request' request.id %}" class="btn-approve">Approve</a>
-                                <a href="{% url 'donor:reject_request' request.id %}" class="btn-reject">Reject</a>
-                            </div>
-                        {% elif request.status == 'approved' %}
-                            <a href="{% url 'donor:complete_request' request.id %}" class="btn-complete">Mark Completed</a>
-                        {% endif %}
-                    </div>
+    <div class="requests-grid">
+        {% for request in requests %}
+        <div class="request-card">
+            <div class="request-card-body">
+                <div class="status-badge status-{{ request.status }}">
+                    {{ request.get_status_display }}
                 </div>
-            {% endfor %}
+                <div class="requester-name">
+                    Request by {{ request.requester.username }}
+                </div>
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Requested At</div>
+                        <div class="detail-value">{{ request.requested_at|date:"M d, Y H:i" }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Pickup Time</div>
+                        <div class="detail-value">{{ request.pickup_time|date:"M d, Y H:i" }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Person</div>
+                        <div class="detail-value">{{ request.contact_person }}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Number</div>
+                        <div class="detail-value">{{ request.contact_number }}</div>
+                    </div>
+                    {% if request.vehicle_info %}
+                    <div class="detail-item">
+                        <div class="detail-label">Vehicle Info</div>
+                        <div class="detail-value">{{ request.vehicle_info }}</div>
+                    </div>
+                    {% endif %}
+                    {% if request.message %}
+                    <div class="detail-item" style="grid-column: 1 / -1;">
+                        <div class="detail-label">Message</div>
+                        <div class="detail-value">{{ request.message }}</div>
+                    </div>
+                    {% endif %}
+                </div>
+                {% if request.status == 'pending' %}
+                <div class="action-buttons">
+                    <a href="{% url 'donor:approve_request' request.id %}" class="btn-approve">Approve</a>
+                    <a href="{% url 'donor:reject_request' request.id %}" class="btn-reject">Reject</a>
+                </div>
+                {% elif request.status == 'approved' %}
+                <a href="{% url 'donor:complete_request' request.id %}" class="btn-complete">Mark Completed</a>
+                {% endif %}
+            </div>
         </div>
+        {% endfor %}
+    </div>
     {% else %}
-        <div class="no-requests">
-            No requests yet.
-        </div>
+    <div class="no-requests">
+        No requests yet.
+    </div>
     {% endif %}
 
     <div class="back-button">
@@ -311,13 +359,15 @@
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form id="reportForm" method="post" action="{% url 'donor:submit_report' %}">
+            <form id="reportForm" method="post" action="#">
                 {% csrf_token %}
                 <div class="modal-body">
                     <input type="hidden" name="request_id" id="modalReportRequestId">
                     <div class="mb-3">
                         <label for="reportText" class="form-label fw-bold">Report Details</label>
-                        <textarea class="form-control" id="reportText" name="report_text" rows="6" placeholder="Please describe the issue with the receiver (e.g., no-show, inappropriate behavior, safety concerns, etc.)..." required></textarea>
+                        <textarea class="form-control" id="reportText" name="report_text" rows="6"
+                            placeholder="Please describe the issue with the receiver (e.g., no-show, inappropriate behavior, safety concerns, etc.)..."
+                            required></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -332,19 +382,19 @@
 </div>
 
 <script>
-function updateRequestStatus(requestId, status) {
-    if (confirm('Are you sure you want to ' + status + ' this request?')) {
-        // Placeholder for AJAX request to update status
-        alert('Status updated to ' + status);
-        location.reload();
+    function updateRequestStatus(requestId, status) {
+        if (confirm('Are you sure you want to ' + status + ' this request?')) {
+            // Placeholder for AJAX request to update status
+            alert('Status updated to ' + status);
+            location.reload();
+        }
     }
-}
 
-function openReportModal(requestId, receiverName) {
-    document.getElementById('modalReportRequestId').value = requestId;
-    document.getElementById('reportModalLabel').innerHTML = '<i class="fas fa-flag text-danger me-2"></i>Report ' + receiverName;
-    const modal = new bootstrap.Modal(document.getElementById('reportModal'));
-    modal.show();
-}
+    function openReportModal(requestId, receiverName) {
+        document.getElementById('modalReportRequestId').value = requestId;
+        document.getElementById('reportModalLabel').innerHTML = '<i class="fas fa-flag text-danger me-2"></i>Report ' + receiverName;
+        const modal = new bootstrap.Modal(document.getElementById('reportModal'));
+        modal.show();
+    }
 </script>
 {% endblock %}
