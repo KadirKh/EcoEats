@@ -48,3 +48,34 @@ class ActivityLog(models.Model):
         ordering = ['-created_at']
         verbose_name = 'Activity Log'
         verbose_name_plural = 'Activity Logs'
+
+
+class ContactSalesInquiry(models.Model):
+    INQUIRY_TYPE_CHOICES = [
+        ('partnership', 'Partnership'),
+        ('bulk_donation', 'Bulk Donation'),
+        ('sponsorship', 'Sponsorship'),
+        ('other', 'Other'),
+    ]
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('reviewed', 'Reviewed'),
+        ('resolved', 'Resolved'),
+    ]
+    organization_name = models.CharField(max_length=200)
+    contact_name = models.CharField(max_length=100)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20, blank=True)
+    inquiry_type = models.CharField(max_length=20, choices=INQUIRY_TYPE_CHOICES, default='other')
+    message = models.TextField()
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='pending')
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Contact Sales Inquiry'
+        verbose_name_plural = 'Contact Sales Inquiries'
+
+    def __str__(self):
+        return f"Inquiry from {self.organization_name} ({self.contact_name})"

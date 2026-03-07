@@ -1,0 +1,371 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Sales Inquiries | EcoEats{% endblock %}
+
+{% block content %}
+<style>
+    :root {
+        --brand-emerald: #10b981;
+        --brand-emerald-dark: #059669;
+        --brand-emerald-light: #ecfdf5;
+        --text-slate: #1f2937;
+        --text-muted: #6b7280;
+        --bg-gradient: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+    }
+
+    .inquiries-section {
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .page-header {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        color: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .page-header h1 {
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        opacity: 0.9;
+        margin-bottom: 0;
+    }
+
+    .btn-back {
+        background: linear-gradient(135deg, var(--brand-emerald), var(--brand-emerald-dark));
+        border: none;
+        color: white;
+        padding: 0.875rem 1.75rem;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-back:hover {
+        background: linear-gradient(135deg, var(--brand-emerald-dark), #047857);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        color: white;
+    }
+
+    .inquiries-table-card {
+        background: #ffffff;
+        border-radius: 1rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+        overflow: hidden;
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, var(--brand-emerald-light), #ffffff);
+        padding: 1.5rem 2rem;
+        border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .table-header h5 {
+        font-weight: 700;
+        color: var(--text-slate);
+        margin-bottom: 0;
+    }
+
+    .filter-bar {
+        background: #f8fafc;
+        border-radius: 0.75rem;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(16, 185, 129, 0.1);
+    }
+
+    .table thead th {
+        background: #f1f5f9;
+        color: var(--text-muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.05em;
+        padding: 1rem 1.5rem;
+        border: none;
+    }
+
+    .table tbody td {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f8fffe;
+    }
+
+    .badge-pending   { background: #fef3c7; color: #92400e; }
+    .badge-reviewed  { background: #dbeafe; color: #1e40af; }
+    .badge-resolved  { background: #d1fae5; color: #065f46; }
+    .badge-partnership  { background: #ede9fe; color: #5b21b6; }
+    .badge-bulk_donation { background: #d1fae5; color: #065f46; }
+    .badge-sponsorship  { background: #dbeafe; color: #1e40af; }
+    .badge-other    { background: #f1f5f9; color: #475569; }
+
+    .status-badge, .type-badge {
+        padding: 0.3rem 0.75rem;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.75rem;
+        display: inline-block;
+    }
+
+    .btn-status {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+        border-radius: 0.5rem;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .btn-status-reviewed  { background: #dbeafe; color: #1e40af; }
+    .btn-status-resolved  { background: #d1fae5; color: #065f46; }
+    .btn-status-reviewed:hover  { background: #bfdbfe; }
+    .btn-status-resolved:hover  { background: #a7f3d0; }
+
+    .empty-state {
+        padding: 4rem 2rem;
+        text-align: center;
+        color: var(--text-muted);
+    }
+
+    .empty-state i {
+        font-size: 3rem;
+        color: #d1d5db;
+        margin-bottom: 1rem;
+    }
+
+    /* Message modal */
+    .message-preview {
+        max-width: 220px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    /* ---- Dark Mode ---- */
+    html[data-theme="dark"] .inquiries-section {
+        background: radial-gradient(circle at top right, #0f2d1a 0%, #0d1117 100%) !important;
+    }
+    html[data-theme="dark"] .inquiries-table-card {
+        background: #1e293b !important;
+        border-color: rgba(255,255,255,0.08) !important;
+    }
+    html[data-theme="dark"] .table-header {
+        background: #162032 !important;
+        border-bottom-color: rgba(255,255,255,0.08) !important;
+    }
+    html[data-theme="dark"] .table-header h5 {
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .filter-bar {
+        background: #1e293b !important;
+        border-color: rgba(255,255,255,0.08) !important;
+    }
+    html[data-theme="dark"] .filter-bar .form-select,
+    html[data-theme="dark"] .filter-bar .form-control {
+        background-color: #0f172a !important;
+        border-color: rgba(255,255,255,0.12) !important;
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .filter-bar label {
+        color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .table thead th {
+        background: #162032 !important;
+        color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .table tbody td {
+        border-bottom-color: rgba(255,255,255,0.06) !important;
+        color: #cbd5e1 !important;
+    }
+    html[data-theme="dark"] .table tbody tr:hover {
+        background-color: rgba(16,185,129,0.07) !important;
+    }
+    html[data-theme="dark"] td .fw-semibold,
+    html[data-theme="dark"] td .small {
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .message-preview {
+        color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .empty-state {
+        background: transparent !important;
+    }
+    html[data-theme="dark"] .empty-state h5 {
+        color: #e2e8f0 !important;
+    }
+</style>
+
+<section class="inquiries-section">
+    <div class="container-fluid px-4">
+        <div class="row">
+            <div class="col-12">
+
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h1 class="h3 mb-1">
+                                <i class="fas fa-envelope me-2"></i>Contact Sales Inquiries
+                            </h1>
+                            <p class="mb-0 opacity-75">Review partnership and bulk donation inquiries from organizations.</p>
+                        </div>
+                        <a href="{% url 'adminpanel:dashboard' %}" class="btn-back">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+                    <form method="get" class="row g-2 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label small fw-bold text-muted mb-1">Status</label>
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="">All Statuses</option>
+                                {% for value, label in status_choices %}
+                                    <option value="{{ value }}" {% if status_filter == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-bold text-muted mb-1">Inquiry Type</label>
+                            <select name="inquiry_type" class="form-select form-select-sm">
+                                <option value="">All Types</option>
+                                {% for value, label in inquiry_type_choices %}
+                                    <option value="{{ value }}" {% if inquiry_type_filter == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-sm btn-success w-100">
+                                <i class="fas fa-filter me-1"></i> Filter
+                            </button>
+                        </div>
+                        {% if status_filter or inquiry_type_filter %}
+                        <div class="col-md-2">
+                            <a href="{% url 'adminpanel:view_inquiries' %}" class="btn btn-sm btn-outline-secondary w-100">
+                                <i class="fas fa-times me-1"></i> Clear
+                            </a>
+                        </div>
+                        {% endif %}
+                    </form>
+                </div>
+
+                <!-- Inquiries Table -->
+                <div class="inquiries-table-card">
+                    <div class="table-header d-flex justify-content-between align-items-center">
+                        <h5>
+                            <i class="fas fa-envelope me-2" style="color: var(--brand-emerald);"></i>
+                            All Inquiries <span class="badge bg-success ms-2">{{ inquiries.count }}</span>
+                        </h5>
+                    </div>
+
+                    {% if inquiries %}
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Organization</th>
+                                    <th>Contact</th>
+                                    <th>Type</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for inquiry in inquiries %}
+                                <tr>
+                                    <td class="text-muted small">{{ forloop.counter }}</td>
+                                    <td>
+                                        <div class="fw-semibold small">{{ inquiry.organization_name }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="small">{{ inquiry.contact_name }}</div>
+                                        <div class="text-muted" style="font-size:0.7rem;">{{ inquiry.email }}</div>
+                                        {% if inquiry.phone %}
+                                        <div class="text-muted" style="font-size:0.7rem;">{{ inquiry.phone }}</div>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="type-badge badge-{{ inquiry.inquiry_type }}">
+                                            {{ inquiry.get_inquiry_type_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="message-preview" title="{{ inquiry.message }}">{{ inquiry.message }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge badge-{{ inquiry.status }}">
+                                            {{ inquiry.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td class="text-muted small">{{ inquiry.created_at|date:"M d, Y" }}</td>
+                                    <td>
+                                        {% if inquiry.status != 'resolved' %}
+                                        <div class="d-flex gap-1">
+                                            {% if inquiry.status == 'pending' %}
+                                            <form method="post" action="{% url 'adminpanel:update_inquiry_status' inquiry.id %}">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="status" value="reviewed">
+                                                <button type="submit" class="btn-status btn-status-reviewed" title="Mark Reviewed">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                            </form>
+                                            {% endif %}
+                                            <form method="post" action="{% url 'adminpanel:update_inquiry_status' inquiry.id %}">
+                                                {% csrf_token %}
+                                                <input type="hidden" name="status" value="resolved">
+                                                <button type="submit" class="btn-status btn-status-resolved" title="Mark Resolved">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        {% else %}
+                                        <span class="text-muted small"><i class="fas fa-check-circle text-success"></i> Done</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-envelope-open d-block"></i>
+                        <h5 class="fw-bold text-slate mt-2">No inquiries yet</h5>
+                        <p class="text-muted small">Partnership and bulk donation inquiries will appear here.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

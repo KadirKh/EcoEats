@@ -7,8 +7,9 @@ from django.db.models.functions import TruncDate
 from datetime import timedelta
 from django.utils import timezone
 import json
-from accounts.models import Profile, ActivityLog
+from accounts.models import Profile, ActivityLog, ContactSalesInquiry
 from donor.models import FoodListing, FoodRequest
+from receiver.models import Report
 from django.core.exceptions import ObjectDoesNotExist
 
 
@@ -219,6 +220,84 @@ def view_food_listings(request):
         'filter_form': filter_form,
     }
     return render(request, 'adminpanel/view_food_listings.html', context)
+
+@login_required
+def view_reports(request):
+    if not _is_admin(request.user):
+        return redirect('accounts:home')
+
+    reports = Report.objects.select_related('reporter', 'food_request__food_listing').all()
+
+    status_filter = request.GET.get('status', '')
+    if status_filter:
+        reports = reports.filter(status=status_filter)
+
+    report_type_filter = request.GET.get('report_type', '')
+    if report_type_filter:
+        reports = reports.filter(report_type=report_type_filter)
+
+    context = {
+        'reports': reports,
+        'status_filter': status_filter,
+        'report_type_filter': report_type_filter,
+        'report_type_choices': Report.REPORT_TYPE_CHOICES,
+        'status_choices': Report.STATUS_CHOICES,
+    }
+    return render(request, 'adminpanel/view_reports.html', context)
+
+
+@login_required
+def update_report_status(request, report_id):
+    if not _is_admin(request.user):
+        return redirect('accounts:home')
+    if request.method == 'POST':
+        report = get_object_or_404(Report, id=report_id)
+        new_status = request.POST.get('status')
+        if new_status in dict(Report.STATUS_CHOICES):
+            report.status = new_status
+            report.save()
+            messages.success(request, f'Report status updated to {report.get_status_display()}.')
+    return redirect('adminpanel:view_reports')
+
+
+@login_required
+def view_inquiries(request):
+    if not _is_admin(request.user):
+        return redirect('accounts:home')
+
+    inquiries = ContactSalesInquiry.objects.all()
+
+    status_filter = request.GET.get('status', '')
+    if status_filter:
+        inquiries = inquiries.filter(status=status_filter)
+
+    inquiry_type_filter = request.GET.get('inquiry_type', '')
+    if inquiry_type_filter:
+        inquiries = inquiries.filter(inquiry_type=inquiry_type_filter)
+
+    context = {
+        'inquiries': inquiries,
+        'status_filter': status_filter,
+        'inquiry_type_filter': inquiry_type_filter,
+        'inquiry_type_choices': ContactSalesInquiry.INQUIRY_TYPE_CHOICES,
+        'status_choices': ContactSalesInquiry.STATUS_CHOICES,
+    }
+    return render(request, 'adminpanel/view_inquiries.html', context)
+
+
+@login_required
+def update_inquiry_status(request, inquiry_id):
+    if not _is_admin(request.user):
+        return redirect('accounts:home')
+    if request.method == 'POST':
+        inquiry = get_object_or_404(ContactSalesInquiry, id=inquiry_id)
+        new_status = request.POST.get('status')
+        if new_status in dict(ContactSalesInquiry.STATUS_CHOICES):
+            inquiry.status = new_status
+            inquiry.save()
+            messages.success(request, f'Inquiry status updated to {inquiry.get_status_display()}.')
+    return redirect('adminpanel:view_inquiries')
+
 
 @login_required
 def promote_to_admin(request, user_id):

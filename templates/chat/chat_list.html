@@ -278,6 +278,33 @@
             margin: 2rem auto;
         }
     }
+
+    /* ---- Dark Mode ---- */
+    html[data-theme="dark"] .chat-list-container {
+        background-color: #0d1117 !important;
+    }
+    html[data-theme="dark"] .chat-list-card {
+        background: #1e293b !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+    }
+    html[data-theme="dark"] .user-item {
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .user-item:hover {
+        background-color: rgba(16,185,129,0.08) !important;
+    }
+    html[data-theme="dark"] .user-item:not(:last-child)::after {
+        background: rgba(255,255,255,0.07) !important;
+    }
+    html[data-theme="dark"] .user-info h5 {
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .user-info p {
+        color: #94a3b8 !important;
+    }
+    html[data-theme="dark"] .user-item .ms-auto i {
+        color: #475569 !important;
+    }
 </style>
 
 <section class="chat-list-container">

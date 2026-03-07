@@ -170,8 +170,16 @@
     /* Action Cards */
     .actions-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
         gap: 1.5rem;
+    }
+
+    @media (max-width: 1199px) {
+        .actions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 767px) {
+        .actions-grid { grid-template-columns: 1fr; }
     }
 
     .action-card {
@@ -236,10 +244,6 @@
     /* Responsive Design */
     @media (max-width: 768px) {
         .stats-grid {
-            grid-template-columns: 1fr;
-        }
-
-        .actions-grid {
             grid-template-columns: 1fr;
         }
 
@@ -375,10 +379,44 @@
                             <p>View all food listings in the system</p>
                         </div>
                         <div class="action-body">
-                            <p class="text-muted mb-3">Oversee all food donations, track status, and manage listings.
+                            <p class="text-muted mb-3">Oversee all food donations, track real-time status, and efficiently manage all donation listings.
                             </p>
                             <a href="{% url 'adminpanel:view_food_listings' %}" class="btn-admin">
                                 <i class="fas fa-list me-2"></i>View Food Listings
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-header">
+                            <h5>
+                                <i class="fas fa-flag" style="color: var(--brand-emerald);"></i>
+                                Reports Management
+                            </h5>
+                            <p>View reports submitted by receivers</p>
+                        </div>
+                        <div class="action-body">
+                            <p class="text-muted mb-3">Monitor reports about food quality, donation issues, and user concerns.
+                            </p>
+                            <a href="{% url 'adminpanel:view_reports' %}" class="btn-admin">
+                                <i class="fas fa-flag me-2"></i>View Reports
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-header">
+                            <h5>
+                                <i class="fas fa-envelope" style="color: var(--brand-emerald);"></i>
+                                Contact Sales Inquiries
+                            </h5>
+                            <p>View inquiries from contact sales form</p>
+                        </div>
+                        <div class="action-body">
+                            <p class="text-muted mb-3">Review partnership and bulk donation inquiries from organizations.
+                            </p>
+                            <a href="{% url 'adminpanel:view_inquiries' %}" class="btn-admin">
+                                <i class="fas fa-envelope me-2"></i>View Inquiries
                             </a>
                         </div>
                     </div>

@@ -12,11 +12,11 @@ def chat_list(request):
     dashboard_url = '/'
     if hasattr(request.user, 'profile'):
         if request.user.profile.role == 'donor':
-            dashboard_url = '/donor/dashboard/'
+            dashboard_url = '/donor/'
         elif request.user.profile.role == 'receiver':
             dashboard_url = '/receiver/dashboard/'
         elif request.user.profile.role == 'admin':
-            dashboard_url = '/adminpanel/dashboard/'
+            dashboard_url = '/adminpanel/'
     return render(request, 'chat/chat_list.html', {'users': users, 'dashboard_url': dashboard_url})
 
 @login_required
@@ -41,7 +41,7 @@ def chat(request, user_id):
 
     return render(request, 'chat/chat.html', {
         'other_user': other_user,
-        'messages': messages,
+        'chat_messages': messages,
         'current_user': request.user,
         'form': form,
         'users': users

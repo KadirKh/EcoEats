@@ -3,7 +3,7 @@ from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .forms import CustomUserCreationForm, CustomAuthenticationForm
-from .models import Profile, ActivityLog
+from .models import Profile, ActivityLog, ContactSalesInquiry
 
 def get_client_ip(request):
     """Get the client IP address from the request"""
@@ -147,6 +147,33 @@ def edit_profile_view(request):
     return render(request, 'accounts/edit_profile.html', {'profile': profile})
 
 @login_required
+def contact_sales_view(request):
+    if request.method == 'POST':
+        organization_name = request.POST.get('organization_name', '').strip()
+        contact_name = request.POST.get('contact_name', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        inquiry_type = request.POST.get('inquiry_type', 'other')
+        message = request.POST.get('message', '').strip()
+
+        if organization_name and contact_name and email and message:
+            ContactSalesInquiry.objects.create(
+                organization_name=organization_name,
+                contact_name=contact_name,
+                email=email,
+                phone=phone,
+                inquiry_type=inquiry_type,
+                message=message,
+            )
+            messages.success(request, 'Thank you! Your inquiry has been submitted. Our team will reach out soon.')
+            return redirect('accounts:home')
+        else:
+            messages.error(request, 'Please fill in all required fields.')
+
+    inquiry_types = ContactSalesInquiry.INQUIRY_TYPE_CHOICES
+    return render(request, 'accounts/contact_sales.html', {'inquiry_types': inquiry_types})
+
+
 def create_profile_view(request):
     if hasattr(request.user, 'profile'):
         return redirect('accounts:dashboard')

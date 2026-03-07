@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Sales | EcoEats{% endblock %}
+
+{% block content %}
+<style>
+    .contact-section {
+        background: radial-gradient(circle at top right, #f0fdf4 0%, #ffffff 100%);
+        min-height: 100vh;
+        padding: 4rem 0;
+    }
+
+    .contact-card {
+        background: #ffffff;
+        border-radius: 1.25rem;
+        border: 1px solid rgba(16, 185, 129, 0.12);
+        box-shadow: 0 8px 30px rgba(16, 185, 129, 0.1);
+        padding: 2.5rem;
+    }
+
+    .contact-header {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        border-radius: 1rem;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .contact-header h2 {
+        font-weight: 800;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-header p {
+        opacity: 0.85;
+        margin: 0;
+    }
+
+    .form-label-custom {
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 0.875rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #d1d5db;
+        border-radius: 0.625rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #10b981;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        outline: none;
+    }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #10b981, #059669);
+        border: none;
+        color: white;
+        padding: 0.875rem 2.5rem;
+        border-radius: 0.75rem;
+        font-weight: 700;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(135deg, #059669, #047857);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+        color: white;
+    }
+
+    .required-star {
+        color: #ef4444;
+        margin-left: 2px;
+    }
+
+    /* ---- Dark Mode ---- */
+    html[data-theme="dark"] .contact-section {
+        background: radial-gradient(circle at top right, #0f2d1a 0%, #0d1117 100%) !important;
+    }
+    html[data-theme="dark"] .contact-card {
+        background: #1e293b !important;
+        border-color: rgba(255,255,255,0.08) !important;
+    }
+    html[data-theme="dark"] .form-label-custom {
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .contact-card .form-control,
+    html[data-theme="dark"] .contact-card .form-select {
+        background-color: #0f172a !important;
+        border-color: rgba(255,255,255,0.12) !important;
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .contact-card .form-control::placeholder,
+    html[data-theme="dark"] .contact-card textarea::placeholder {
+        color: #475569 !important;
+    }
+</style>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-9">
+
+                <div class="contact-header">
+                    <i class="fas fa-handshake fa-2x mb-3"></i>
+                    <h2>Partner with EcoEats</h2>
+                    <p>Interested in bulk donations, partnerships, or sponsorships? Fill in the form below and our team will get in touch.</p>
+                </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible fade show mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="contact-card">
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Organization Name <span class="required-star">*</span></label>
+                                <input type="text" name="organization_name" class="form-control"
+                                       placeholder="e.g. Green Earth Foundation" required
+                                       value="{{ request.POST.organization_name|default:'' }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Contact Person <span class="required-star">*</span></label>
+                                <input type="text" name="contact_name" class="form-control"
+                                       placeholder="Your full name" required
+                                       value="{{ request.POST.contact_name|default:'' }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Email Address <span class="required-star">*</span></label>
+                                <input type="email" name="email" class="form-control"
+                                       placeholder="you@organization.org" required
+                                       value="{{ request.POST.email|default:'' }}">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-custom">Phone Number</label>
+                                <input type="tel" name="phone" class="form-control"
+                                       placeholder="+60 12 345 6789"
+                                       value="{{ request.POST.phone|default:'' }}">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-custom">Inquiry Type <span class="required-star">*</span></label>
+                                <select name="inquiry_type" class="form-select">
+                                    {% for value, label in inquiry_types %}
+                                    <option value="{{ value }}" {% if request.POST.inquiry_type == value %}selected{% endif %}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-custom">Message <span class="required-star">*</span></label>
+                                <textarea name="message" class="form-control" rows="5"
+                                          placeholder="Tell us about your organization's needs and how you'd like to collaborate…" required>{{ request.POST.message|default:'' }}</textarea>
+                            </div>
+                            <div class="col-12 mt-2">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Inquiry
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

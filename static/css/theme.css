@@ -741,3 +741,208 @@ html[data-theme="dark"] .detail-value {
 html[data-theme="dark"] .no-requests {
     color: var(--slate-500) !important;
 }
+
+/* ======================================================
+   View Reports Page (adminpanel/view_reports.html)
+   ====================================================== */
+html[data-theme="dark"] .reports-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .reports-table-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .reports-section .filter-bar {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .reports-table-card .table thead th {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: var(--slate-500) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .reports-table-card .table tbody td {
+    border-bottom-color: var(--border-color) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .reports-table-card .table tbody tr:hover {
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+html[data-theme="dark"] .reports-table-card .fw-semibold {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   View Inquiries Page (adminpanel/view_inquiries.html)
+   ====================================================== */
+html[data-theme="dark"] .inquiries-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .inquiries-table-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .inquiries-section .filter-bar {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .inquiries-table-card .table thead th {
+    background: rgba(15, 23, 42, 0.8) !important;
+    color: var(--slate-500) !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .inquiries-table-card .table tbody td {
+    border-bottom-color: var(--border-color) !important;
+    color: var(--slate-700) !important;
+}
+
+html[data-theme="dark"] .inquiries-table-card .table tbody tr:hover {
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+html[data-theme="dark"] .inquiries-table-card .fw-semibold {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Contact Sales Page (accounts/contact_sales.html)
+   ====================================================== */
+html[data-theme="dark"] .contact-section {
+    background: var(--bg-gradient) !important;
+}
+
+html[data-theme="dark"] .contact-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .contact-card .form-label-custom {
+    color: var(--slate-900) !important;
+}
+
+/* ======================================================
+   Admin action-card dark background (dashboard)
+   ====================================================== */
+html[data-theme="dark"] .action-card {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .action-body .text-muted {
+    color: var(--slate-500) !important;
+}
+
+/* ======================================================
+   Filter bars in new admin pages (reports / inquiries)
+   ====================================================== */
+html[data-theme="dark"] .filter-bar {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: var(--border-color) !important;
+}
+
+html[data-theme="dark"] .filter-bar .form-select,
+html[data-theme="dark"] .filter-bar .form-control {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+    border-color: var(--border-color) !important;
+    color: var(--slate-900) !important;
+}
+
+html[data-theme="dark"] .filter-bar .form-label {
+    color: var(--slate-500) !important;
+}
+
+html[data-theme="dark"] .filter-bar .form-select option {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+/* ======================================================
+   Chat List Page (chat/chat_list.html)
+   ====================================================== */
+html[data-theme="dark"] .chat-list-container {
+    background-color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .chat-list-card {
+    background: rgba(15, 23, 42, 0.95) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .user-item {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .user-item:hover {
+    background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+html[data-theme="dark"] .user-item:not(:last-child)::after {
+    background: rgba(226, 232, 240, 0.08) !important;
+}
+
+html[data-theme="dark"] .user-info h5 {
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .user-info p {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .user-item .ms-auto i {
+    color: #475569 !important;
+}
+
+/* ======================================================
+   Chat Page (chat/chat.html)
+   ====================================================== */
+html[data-theme="dark"] .chat-container {
+    background-color: #0d1117 !important;
+}
+
+html[data-theme="dark"] .chat-card {
+    background: rgba(15, 23, 42, 0.95) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dark"] .messages-container {
+    background: #0d1117 !important;
+}
+
+html[data-theme="dark"] .message.received .message-bubble {
+    background: rgba(30, 41, 59, 0.9) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .message.sent .message-bubble {
+    background: rgba(16, 185, 129, 0.85) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .message-input-container {
+    background: rgba(15, 23, 42, 0.95) !important;
+    border-top-color: rgba(226, 232, 240, 0.08) !important;
+}
+
+html[data-theme="dark"] .message-input {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border-color: rgba(226, 232, 240, 0.12) !important;
+    color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .message-input::placeholder {
+    color: #475569 !important;
+}
+
+html[data-theme="dark"] .message-time {
+    color: #64748b !important;
+}
