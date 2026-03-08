@@ -262,9 +262,11 @@
                     <h2 class="fw-bold h1 mb-4">Scale your social impact today.</h2>
                     <p class="mb-5 opacity-75 lead">Join the network of verified organizations building a circular food economy.</p>
                     <div class="d-flex gap-3 justify-content-center">
+                        {% if not user.is_authenticated %}
                         <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg px-5 fw-bold text-emerald shadow-sm">
                             Create Account
                         </a>
+                        {% endif %}
                         <a href="{% url 'accounts:contact_sales' %}" class="btn btn-outline-light btn-lg px-5 fw-bold border-2">
                             Contact Sales
                         </a>
