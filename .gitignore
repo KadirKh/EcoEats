@@ -6,9 +6,6 @@ db.sqlite3
 venv/
 env/
 
-# Dependencies list (regenerate with pip freeze > requirements.txt)
-requirements.txt
-
 # Python bytecode
 *.pyc
 *.pyo
