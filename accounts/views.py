@@ -119,13 +119,11 @@ def edit_profile_view(request):
 
     if request.method == 'POST':
         phone = request.POST.get('phone')
-        role = request.POST.get('role')
         location = request.POST.get('location')
         license_document = request.FILES.get('license_document')
 
-        if phone and role and location:
+        if phone and location:
             profile.phone = phone
-            profile.role = role
             profile.location = location
             if license_document:
                 profile.license_document = license_document
@@ -174,6 +172,7 @@ def contact_sales_view(request):
     return render(request, 'accounts/contact_sales.html', {'inquiry_types': inquiry_types})
 
 
+@login_required
 def create_profile_view(request):
     if hasattr(request.user, 'profile'):
         return redirect('accounts:dashboard')
@@ -182,11 +181,11 @@ def create_profile_view(request):
         phone = request.POST.get('phone')
         role = request.POST.get('role')
         location = request.POST.get('location')
-        if phone and role and location:
+        if phone and role in ('donor', 'receiver') and location:
             Profile.objects.create(user=request.user, phone=phone, role=role, location=location)
             messages.success(request, 'Profile created successfully!')
-            return redirect('dashboard')
+            return redirect('accounts:dashboard')
         else:
-            messages.error(request, 'All fields are required.')
+            messages.error(request, 'Please provide valid profile details and select a valid role.')
 
     return render(request, 'accounts/create_profile.html')
