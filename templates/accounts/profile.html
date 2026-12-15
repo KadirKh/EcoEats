@@ -80,19 +80,19 @@
                             </div>
 
                             <div class="col-md-6 mb-4">
-                                <label class="form-label fw-semibold">Verification Status</label>
+                                <label class="form-label fw-semibold">Account Status</label>
                                 <div class="input-group">
                                     <span class="input-group-text"><i class="fas fa-shield-alt"></i></span>
-                                    <input type="text" class="form-control" value="{% if profile.is_verified %}Verified{% else %}Pending Verification{% endif %}" readonly>
+                                    <input type="text" class="form-control" value="{% if profile.is_blocked %}Blocked{% else %}Active{% endif %}" readonly>
                                 </div>
                                 <div class="mt-2">
-                                    {% if profile.is_verified %}
-                                        <span class="badge bg-success">
-                                            <i class="fas fa-check me-1"></i>Verified
+                                    {% if profile.is_blocked %}
+                                        <span class="badge bg-danger">
+                                            <i class="fas fa-ban me-1"></i>Blocked
                                         </span>
                                     {% else %}
-                                        <span class="badge bg-warning">
-                                            <i class="fas fa-clock me-1"></i>Pending Verification
+                                        <span class="badge bg-success">
+                                            <i class="fas fa-check me-1"></i>Active
                                         </span>
                                     {% endif %}
                                 </div>

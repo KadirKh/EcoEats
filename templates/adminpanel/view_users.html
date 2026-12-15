@@ -277,7 +277,8 @@
                                     <th>Username</th>
                                     <th>Email</th>
                                     <th>Role</th>
-                                    <th>Status</th>
+                                    <th>Account Status</th>
+                                    <th>Verification</th>
                                     <th>License</th>
                                     <th>Joined</th>
                                     <th class="text-end">Actions</th>
@@ -309,13 +310,24 @@
                                         </span>
                                     </td>
                                     <td>
+                                        {% if user.profile.is_blocked %}
+                                            <span class="status-blocked">
+                                                <i class="fas fa-ban me-1"></i>Blocked
+                                            </span>
+                                        {% else %}
+                                            <span class="status-verified">
+                                                <i class="fas fa-check-circle me-1"></i>Active
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
                                         {% if user.profile.is_verified %}
                                             <span class="status-verified">
                                                 <i class="fas fa-check-circle me-1"></i>Verified
                                             </span>
                                         {% else %}
-                                            <span class="status-blocked">
-                                                <i class="fas fa-ban me-1"></i>Blocked
+                                            <span class="text-muted">
+                                                Pending
                                             </span>
                                         {% endif %}
                                     </td>
@@ -335,7 +347,17 @@
                                         <a href="{% url 'adminpanel:user_detail' user.id %}" class="btn-action btn-verify me-2">
                                             <i class="fas fa-eye me-1"></i>View Details
                                         </a>
-                                        {% if user.profile.is_verified %}
+                                        {% if user.profile.is_blocked %}
+                                            <form method="post"
+                                                  action="{% url 'adminpanel:toggle_user_status' user.id %}"
+                                                  class="d-inline"
+                                                  onsubmit="return confirm('Are you sure you want to unblock this user?');">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn-action btn-verify">
+                                                    <i class="fas fa-check me-1"></i>Unblock
+                                                </button>
+                                            </form>
+                                        {% else %}
                                             <form method="post"
                                                   action="{% url 'adminpanel:toggle_user_status' user.id %}"
                                                   class="d-inline"
@@ -345,22 +367,12 @@
                                                     <i class="fas fa-ban me-1"></i>Block
                                                 </button>
                                             </form>
-                                        {% else %}
-                                            <form method="post"
-                                                  action="{% url 'adminpanel:toggle_user_status' user.id %}"
-                                                  class="d-inline"
-                                                  onsubmit="return confirm('Are you sure you want to verify this user?');">
-                                                {% csrf_token %}
-                                                <button type="submit" class="btn-action btn-verify">
-                                                    <i class="fas fa-check me-1"></i>Verify
-                                                </button>
-                                            </form>
                                         {% endif %}
                                     </td>
                                 </tr>
                                 {% empty %}
                                 <tr>
-                                    <td colspan="6">
+                                    <td colspan="8">
                                         <div class="empty-state">
                                             <i class="fas fa-users"></i>
                                             <h6>No users found</h6>

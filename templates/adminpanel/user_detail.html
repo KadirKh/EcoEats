@@ -272,16 +272,28 @@
                                         <div class="info-value">{{ user.profile.location|default:"Not provided" }}</div>
                                     </div>
                                     <div class="col-sm-6">
-                                        <div class="info-label">Status</div>
+                                        <div class="info-label">Account Status</div>
+                                        <div class="info-value">
+                                            {% if user.profile.is_blocked %}
+                                                <span class="status-blocked">
+                                                    <i class="fas fa-ban me-1"></i>Blocked
+                                                </span>
+                                            {% else %}
+                                                <span class="status-verified">
+                                                    <i class="fas fa-check-circle me-1"></i>Active
+                                                </span>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="info-label">Verification</div>
                                         <div class="info-value">
                                             {% if user.profile.is_verified %}
                                                 <span class="status-verified">
                                                     <i class="fas fa-check-circle me-1"></i>Verified
                                                 </span>
                                             {% else %}
-                                                <span class="status-blocked">
-                                                    <i class="fas fa-ban me-1"></i>Blocked
-                                                </span>
+                                                <span class="text-muted">Pending</span>
                                             {% endif %}
                                         </div>
                                     </div>

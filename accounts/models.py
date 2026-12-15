@@ -12,6 +12,7 @@ class Profile(models.Model):
     role = models.CharField(max_length=10, choices=ROLE_CHOICES, default='donor')
     location = models.CharField(max_length=100)
     is_verified = models.BooleanField(default=False)
+    is_blocked = models.BooleanField(default=False)
     license_document = models.FileField(upload_to='licenses/', null=True, blank=True, help_text='Upload government verified license (PDF only)')
 
     def __str__(self):

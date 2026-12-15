@@ -12,11 +12,11 @@ EcoEats is a server-rendered Django application for food donors and receivers, w
 The most urgent issues identified in the initial review were:
 
 1. Authenticated users could change their own profile role to `admin`; this is now mitigated in the current working tree by making roles immutable through profile editing and restricting profile creation to donor/receiver roles.
-2. Chat history and sending are not restricted to participants, and polled messages are inserted into the page using `innerHTML`.
+2. Chat allows open messaging between authenticated community members (as advertised in the UI); relationship-based controls are undecided. Dynamic message rendering has been changed to safe text insertion.
 3. Multiple state-changing operations are triggered by GET links.
 4. Production settings use a hardcoded insecure Django key and `DEBUG=True`; Django's deployment check reports six security warnings.
 5. Uploaded license documents have no server-side PDF or size validation, and uploaded files are stored in the project media directory.
-6. Automated coverage is still limited to the four role-security regression tests added after the initial review; other test modules remain placeholders, and no CI workflow was found.
+6. Automated coverage now includes role/authentication and chat regression tests; other app test modules remain placeholders, and no CI workflow was found.
 
 ## System at a glance
 
@@ -24,13 +24,13 @@ The most urgent issues identified in the initial review were:
 |---|---|
 | Application | Django project with `accounts`, `donor`, `receiver`, `adminpanel`, and `chat` apps; server-rendered templates |
 | Authentication | Django's built-in `User`, session authentication, password validators, and a one-to-one `Profile` |
-| Authorization | Role checks in views plus a global verification middleware; admin-panel access accepts a profile role of `admin` |
+| Authorization | Role checks in views plus middleware enforcing explicit account blocks; admin-panel access accepts a profile role of `admin` |
 | Database | SQLite file at the project root |
 | Files | Local `media/` uploads and Django static files; development URL configuration serves media when `DEBUG=True` |
 | Background work | A management command marks expired food and rejects pending requests; no scheduler configuration was found |
 | Dependencies | Pinned `requirements.txt`; includes Django and a broad set of packages whose need by this application has not been established |
 | Build and release | README documents manual setup and `runserver`; no GitHub Actions workflow, Dockerfile, or deployment manifest was found |
-| Tests | Four role-security regression tests now exist in `accounts/tests.py`; the other app-level test files remain placeholders |
+| Tests | Role, login, and block-state regression tests exist in `accounts/tests.py`, with chat tests in `chat/tests.py`; other app-level test files remain placeholders |
 
 Primary entry points: [README.md](README.md), [settings.py](food_waste_redistribution/settings.py), [root URLs](food_waste_redistribution/urls.py), [accounts](accounts), [donor](donor), [receiver](receiver), [adminpanel](adminpanel), and [chat](chat).
 
@@ -46,11 +46,13 @@ The initial review found that the profile-edit view read `role` directly from su
 
 **Follow-up status:** Mitigated in the current working tree. Profile edits no longer accept or save a role; profile creation now requires authentication and accepts only donor/receiver roles. The existing admin-only promotion path remains guarded, with a regression test confirming a non-admin cannot use it. The focused `accounts.tests` suite passes.
 
-#### 2. Chat lacks participant authorization and has unsafe rendering
+#### 2. Chat rendering and messaging controls
 
-The chat page and polling endpoint accept a user ID and query messages for that user and the current user, but do not require a previously authorized conversation or otherwise verify participant eligibility. Any authenticated user can target another account ID. The polling response then interpolates stored message content into an `innerHTML` template. See [chat/views.py:23](chat/views.py#L23), [chat/views.py:50](chat/views.py#L50), [chat/chat.html:387](templates/chat/chat.html#L387), and [chat/chat.html:400](templates/chat/chat.html#L400).
+The chat directory explicitly advertises starting a conversation with other community users, and the message queries are scoped to the logged-in user and the selected other account. The initial review overstated this as access to other users' threads: this pair filter does not return conversations between two other accounts. However, the product currently allows any authenticated user to initiate a chat with any other account, with no relationship-based eligibility or abuse controls. The polling UI previously interpolated stored message content into `innerHTML`, creating a stored script-injection risk. The polling renderer now inserts message content and timestamps using DOM `textContent`. See [chat/views.py:23](chat/views.py#L23), [chat/views.py:50](chat/views.py#L50), and [chat/chat.html:387](templates/chat/chat.html#L387).
 
-**Recommendation:** Enforce conversation membership/eligibility on both page and polling/message-send endpoints. Render message text as text (for example, DOM `textContent`/text nodes), not HTML. Add authorization and stored-content rendering tests. Consider pagination, message-size limits, and a slower or event-driven polling strategy as usage grows.
+**Recommendation:** Keep open messaging if that is the intended product behavior; otherwise, define the allowed relationship (for example, an existing donation request) before introducing conversation membership checks. Add abuse controls and tests for the selected policy. Continue rendering untrusted message content as text, and consider pagination, message-size limits, and a slower or event-driven polling strategy as usage grows.
+
+**Follow-up status:** Dynamic polling now uses text nodes instead of `innerHTML`; tests cover escaped initial history and ensure polling responses contain only the selected user pair's messages.
 
 #### 3. Mutations are exposed as GET actions
 
@@ -92,39 +94,45 @@ Profile edits still accept raw `POST` values for phone and location rather than 
 
 **Recommendation:** Use a dedicated `ModelForm` with an explicit editable-field allowlist for the remaining editable fields, and keep privileged fields out of user-editable forms.
 
+#### 9. Sign-in approval and account blocking were conflated
+
+Previously, `is_verified=False` prevented login and caused middleware to log out the user on later requests. The admin toggle changed that same field to both “verify” and “block” accounts. This meant a newly registered or previously unverified user could not sign in until an administrator approved them.
+
+**Follow-up status:** Login no longer requires admin verification. A separate `is_blocked` flag now defaults to false, is enforced by login and request middleware, and is the field controlled by the admin block/unblock action. Existing verification values are preserved as separate information; existing accounts default to unblocked because the prior field cannot distinguish pending approval from an intentional block. Ten account-role/authentication regression tests and two chat tests pass in the current worktree.
+
 ### Medium priority — reliability and maintainability
 
-#### 9. No automated test or CI gate
+#### 10. No automated test or CI gate
 
-The four discovered `tests.py` modules contain only placeholder test classes. No CI workflow was found under `.github/workflows/`; the `.github` content found is modernization tooling rather than an application build pipeline.
+The discovered `tests.py` modules now include focused role/authentication and chat tests, but coverage remains narrow and the other app test modules contain placeholders. No CI workflow was found under `.github/workflows/`; the `.github` content found is modernization tooling rather than an application build pipeline.
 
 **Recommendation:** Add a minimal CI workflow that installs the supported Python/Django versions, runs `manage.py check`, migration drift checks, and tests. Start tests with the highest-risk boundaries above, then cover registration, role verification, donor/receiver ownership, food-request transitions, feedback, and chat access. Keep test data isolated from the local SQLite database.
 
-#### 10. SQLite and local file storage constrain deployment resilience
+#### 11. SQLite and local file storage constrain deployment resilience
 
 SQLite is suitable for local/small-scale use, but concurrent writes, operational failover, and horizontal scaling are limited. Local media storage also requires explicit persistent volumes and coordinated backups. See [settings.py:82](food_waste_redistribution/settings.py#L82) and [settings.py:139](food_waste_redistribution/settings.py#L139).
 
 **Recommendation:** Before scaling or operating a production service, select a managed relational database and durable private file storage. Document backup frequency, retention, encryption, restore testing, and recovery objectives. Do not treat copying a live SQLite file as a verified backup.
 
-#### 11. Expiry handling is not scheduled by the repository
+#### 12. Expiry handling is not scheduled by the repository
 
 The project has a `check_expiry` management command, but no scheduler or deployment hook was found. Expired listings therefore depend on an operator or an external, undocumented scheduler running the command. The command performs per-record saves and log inserts. See [check_expiry.py](donor/management/commands/check_expiry.py).
 
 **Recommendation:** Schedule the command through the chosen platform's managed scheduler, monitor success/failure, and make retries safe. Add tests for expiry boundaries and pending-request handling.
 
-#### 12. Dependency set and upgrade process need ownership
+#### 13. Dependency set and upgrade process need ownership
 
 `requirements.txt` pins Django and many packages, including packages that appear unrelated to the inspected web app (for example Flask and TensorFlow). Their actual use has not been fully established, and no dependency vulnerability scan was run.
 
 **Recommendation:** Confirm direct imports/use, remove genuinely unused dependencies, separate runtime from development/test dependencies, and use an automated dependency advisory/update process. Run a Python dependency vulnerability scan before launch and after dependency changes; review advisories rather than assuming exact pins are safe.
 
-#### 13. Migration history is unusually fragmented
+#### 14. Migration history is unusually fragmented
 
 The donor app has 21 sequential migration files, many of which alter the food expiry field. A dry-run migration check reported **“No changes detected”**, so models and migration state currently agree.
 
 **Recommendation:** Keep migrations as the schema-change source of truth. Test a fresh database migration and an upgrade from a representative backup. Consider migration cleanup only as a separate, carefully tested maintenance task; do not casually rewrite applied migrations.
 
-#### 14. Operational visibility and external resources are incomplete
+#### 15. Operational visibility and external resources are incomplete
 
 The app records business activity, but the reviewed project has no documented production logging, error alerting, health/readiness checks, or backup/restore runbook. Templates load scripts/styles from CDNs and call the public Nominatim geocoding service; reliability, privacy, and rate-limit behavior are not documented. The footer displays “ISO 27001 Secure” and “System: Operational,” for which no evidence or live status integration was found.
 

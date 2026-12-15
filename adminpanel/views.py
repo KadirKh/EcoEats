@@ -131,14 +131,14 @@ def toggle_user_status(request, user_id):
     user = get_object_or_404(User, id=user_id)
     profile = _ensure_profile(user)
 
-    if profile.is_verified:
-        profile.is_verified = False
-        messages.success(request, f'User {user.username} has been blocked.')
+    if profile.is_blocked:
+        profile.is_blocked = False
+        messages.success(request, f'User {user.username} has been unblocked.')
     else:
-        profile.is_verified = True
-        messages.success(request, f'User {user.username} has been verified.')
+        profile.is_blocked = True
+        messages.success(request, f'User {user.username} has been blocked.')
 
-    profile.save()
+    profile.save(update_fields=['is_blocked'])
     return redirect('adminpanel:view_users')
 
 @login_required

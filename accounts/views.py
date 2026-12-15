@@ -57,12 +57,11 @@ def login_view(request):
             user = authenticate(username=form.cleaned_data['username'], password=form.cleaned_data['password'])
             if user is not None:
                 try:
-                    if not user.profile.is_verified:
+                    if user.profile.is_blocked:
                         messages.error(request, 'Your account has been blocked. Please contact support.')
                         return render(request, 'accounts/login.html', {'form': form})
                 except Profile.DoesNotExist:
-                    messages.error(request, 'Your account has been blocked. Please contact support.')
-                    return render(request, 'accounts/login.html', {'form': form})
+                    pass
                 login(request, user)
                 # Log login activity
                 ActivityLog.objects.create(

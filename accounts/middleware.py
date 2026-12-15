@@ -20,11 +20,10 @@ class VerificationMiddleware(MiddlewareMixin):
             if request.user.is_staff or request.user.is_superuser:
                 return None
             try:
-                if not request.user.profile.is_verified:
-                    messages.error(request, 'Your account has been blocked. Please contact support.')
-                    logout(request)
-                    return redirect(reverse('accounts:login'))
-            except (ObjectDoesNotExist, AttributeError):
+                profile = request.user.profile
+            except ObjectDoesNotExist:
+                return None
+            if profile.is_blocked:
                 messages.error(request, 'Your account has been blocked. Please contact support.')
                 logout(request)
                 return redirect(reverse('accounts:login'))
